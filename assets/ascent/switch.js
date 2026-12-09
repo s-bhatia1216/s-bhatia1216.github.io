@@ -4,7 +4,8 @@
   - Renders the mode switch, a REMOVE BEFORE FLIGHT tag drawn in SVG, as a
     real switch (role="switch", aria-checked, native button keyboard handling),
     top right below the navbar, with a gentle "click here" pointer beside it
-    in professional mode.
+    in professional mode and a "click again to return" note under it in
+    creative mode.
   - Remembers the choice in localStorage ("ascent-mode"). ?mode=creative or
     ?mode=professional overrides it, so a resume can link straight in.
   - Imports ascent.js, and with it everything creative, only the first time
@@ -40,6 +41,7 @@
   // aircraft or rocket on the ground. Pulling it (creative mode) slides the pin
   // out and swings the tag loose; the label underneath names the current mode.
   let cue = null; // the "click here" pointer, created below
+  let back = null; // the "click again to return" note, created below
   const PRO = me.dataset.labelPro || "Professional";
   const CRE = me.dataset.labelCre || "Creative";
   const btn = document.createElement("button");
@@ -65,6 +67,7 @@
     btn.setAttribute("aria-checked", String(on));
     state.textContent = on ? CRE : PRO;
     if (cue) cue.classList.toggle("is-hidden", on);
+    if (back) back.classList.toggle("is-hidden", !on);
   };
   show(false);
   document.body.append(btn);
@@ -90,6 +93,14 @@
   cue.querySelector(".ascent-cue-long").textContent = `${touch ? "tap" : "click"} here for my ${CRE.toLowerCase()} side`;
   cue.querySelector(".ascent-cue-short").textContent = `my ${CRE.toLowerCase()} side`;
   document.body.append(cue);
+
+  // In creative mode, a matching note under the docked tag says how to get back.
+  back = document.createElement("p");
+  back.className = "ascent-switch-cue ascent-switch-back is-hidden";
+  back.setAttribute("aria-hidden", "true");
+  back.innerHTML = '<span></span><svg viewBox="0 0 24 24" focusable="false"><path d="M4 21 C 6 13, 11 8, 19 4"/><path d="M13 3 L19 4 L18 10"/></svg>';
+  back.querySelector("span").textContent = `${touch ? "tap" : "click"} again to return to the ${PRO.toLowerCase()} site`;
+  document.body.append(back);
   place();
 
   let mod = null;

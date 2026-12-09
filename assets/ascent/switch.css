@@ -159,6 +159,33 @@ html.ascent-on .ascent-switch {
   position: fixed;
   top: calc(env(safe-area-inset-top, 0px) + 4px);
 }
+/* The way back: a note under the docked tag, in the same hand as the pointer,
+   shown only once creative mode is actually on. */
+.ascent-switch-back {
+  display: none;
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 68px);
+  right: 16px;
+  gap: 5px;
+  font-size: 0.8rem;
+}
+html.ascent-on .ascent-switch-back {
+  display: flex;
+}
+.ascent-switch-back svg {
+  width: 14px;
+  height: 14px;
+  animation-name: ascent-nudge-up;
+}
+@keyframes ascent-nudge-up {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
 html.ascent-on .ascent-switch svg {
   width: 236px;
 }
@@ -203,6 +230,17 @@ html.ascent-on .ascent-switch[aria-checked="true"]:hover .as-tag {
   .ascent-switch-state,
   .ascent-switch-cue {
     display: none;
+  }
+  /* The note still fits under the smaller tag, inside the creative header. */
+  html.ascent-on .ascent-switch-back {
+    display: flex;
+    top: calc(env(safe-area-inset-top, 0px) + 49px);
+    right: 68px;
+    font-size: 0.72rem;
+  }
+  .ascent-switch-back svg {
+    width: 11px;
+    height: 11px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

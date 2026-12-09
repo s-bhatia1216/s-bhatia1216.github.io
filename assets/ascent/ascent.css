@@ -91,7 +91,7 @@ html.ascent-on body {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 22px;
-  min-height: 80px; /* room for the docked flight tag */
+  min-height: 88px; /* room for the docked flight tag and the note under it */
   padding: calc(14px + env(safe-area-inset-top, 0px)) max(var(--gutter), 340px) 12px var(--gutter);
   background: color-mix(in srgb, var(--sky) 86%, transparent);
   -webkit-backdrop-filter: blur(10px);
