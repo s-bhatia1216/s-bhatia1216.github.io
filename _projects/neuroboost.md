@@ -2,8 +2,8 @@
 layout: page
 title: "NeuroBoost"
 description: "A smartwatch concept that estimates cognitive state from wrist biosensors"
-importance: 3
-category: ml
+importance: 7
+category: robotics and machine learning
 ---
 
 **Mar to May 2024** &nbsp;|&nbsp; PSY 409 (Cyborg Psychology) product design &nbsp;|&nbsp; _ML system design, UI/UX wireframing, wearable hardware_

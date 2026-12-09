@@ -2,8 +2,8 @@
 layout: page
 title: "ML-Based Fraud Detection"
 description: "Kruskal MST clustering with a boosted decision stump"
-importance: 4
-category: ml
+importance: 8
+category: robotics and machine learning
 ---
 
 **Apr – May 2024** &nbsp;|&nbsp; _Java, Clustering, Decision Stump, Kruskal MST_

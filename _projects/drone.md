@@ -2,8 +2,8 @@
 layout: page
 title: "Autonomous Obstacle-Avoiding Drone"
 description: "A CrazyFlie that sees, dodges, and lands on its own"
-importance: 2
-category: robotics
+importance: 5
+category: robotics and machine learning
 ---
 
 **Sep to Dec 2024** &nbsp;|&nbsp; MAE 345 (Robotics) final project &nbsp;|&nbsp; _Python, OpenCV, CrazyFlie, Kalman Filter_

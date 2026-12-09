@@ -3,7 +3,7 @@ layout: page
 title: "Tumblenauts: Tracking a Robot Swarm in Microgravity"
 description: "Six-camera 3D reconstruction and collision safety filters for free-flying robots, validated on a zero-g flight"
 importance: 0
-category: robotics
+category: robotics and machine learning
 ---
 
 **Aug 2026 to present** &nbsp;|&nbsp; Self-Organizing Swarms & Robotics Lab, Princeton &nbsp;|&nbsp; _Computer vision, state estimation, safety filters, firmware_

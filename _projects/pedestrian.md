@@ -2,8 +2,8 @@
 layout: page
 title: "Pedestrian Detection Benchmark"
 description: "HOG+SVM vs. Faster R-CNN vs. DETR vs. YOLO+SAM2 on hard negatives"
-importance: 1
-category: ml
+importance: 3
+category: robotics and machine learning
 ---
 
 **Nov to Dec 2025** &nbsp;|&nbsp; COS 429 (Computer Vision) final project &nbsp;|&nbsp; _PyTorch, torchvision, OpenCV, Hugging Face, Ultralytics_

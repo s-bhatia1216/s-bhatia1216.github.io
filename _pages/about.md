@@ -31,7 +31,7 @@ This fall I joined [Prof. Radhika Nagpal](https://www.radhikanagpal.org/)'s [Sel
 
 In industry, I've spent two internships at Apple on AI performance: profiling ML inference on next-generation Apple Silicon in Cupertino, and building an on-device 3D generative pipeline and model quantization toolkit in Beaverton. Before that I built C++ graphics software at Johns Hopkins APL, Bayesian models at Estée Lauder, and CubeSat orbit designs for an ESA-reviewed mission at EMTech Space in Athens.
 
-On the research side, my senior thesis with Prof. Beeson built an imitation-learning framework for particle-filter control in chaotic systems, cutting error by 77% on Lorenz-63 and scaling to Lorenz-96 without architectural changes.
+On the research side, my [senior thesis]({{ '/projects/thesis/' | relative_url }}) with Prof. Beeson built an imitation-learning framework for particle-filter control in chaotic systems, cutting error by 77% on Lorenz-63 and scaling to Lorenz-96 without architectural changes.
 
 I also love teaching. I've been a course assistant for Princeton's Linear Systems and Intro to Computer Science courses, supporting 250+ students across three semesters, and I taught build workshops as co-president of the Princeton Rocketry Club. More on my [teaching]({{ '/teaching/' | relative_url }}) page.
 

@@ -89,6 +89,13 @@ projects:
     approach: A six-camera pipeline (AprilTags, audio sync, SAM 2 masks, tiered triangulation, a free-fall smoother) giving 25 Hz 3D tracks with an error bound on every row, and a family of reachable-set and evasive safety filters tested in simulation, in replay on the flight, and on the robots' firmware.
     result: Every parabola reconstructed; the one collision resolved to 1.8 cm. Filter E removes the near-misses that coast-only filters cannot, and the veto cuts a burn on hardware in 6 ms. The limit is camera coverage, not filter design.
     human: Small robots could help watch over the habitats astronauts live in, but only if they can share that space safely.
+  thesis:
+    domains: [ml, astro, robotics]
+    year: 2026
+    objective: Keep a particle filter locked onto a chaotic system it can only see through sparse, noisy observations, without paying for the optimal controller at every step.
+    approach: Run the Feynman-Kac nudging oracle offline across the attractor, train a network by behavioral cloning to imitate it, and deploy that network inside a Girsanov-corrected particle filter at one forward pass per particle.
+    result: On Lorenz-63, 77% lower error than the uncontrolled filter and 4x lower than the oracle it imitates, at 70x lower cost; parity with the oracle on Lorenz-96 at 27x lower cost. My senior thesis, 189 pages.
+    human: A controller that deliberately undershoots the optimal control beats it, because filtering is about keeping the ensemble honest, not chasing the observation.
   matrix-optimal-control:
     domains: [astro, ml]
     year: 2026

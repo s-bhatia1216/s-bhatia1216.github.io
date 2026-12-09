@@ -2,8 +2,8 @@
 layout: page
 title: "Unwrapping Customer Delight"
 description: "Bayesian regression discontinuity for the causal ROI of surprise gifts"
-importance: 2
-category: ml
+importance: 6
+category: robotics and machine learning
 ---
 
 **Aug – Dec 2024** &nbsp;|&nbsp; _Python, NumPyro, JAX, StatsModels, Pandas_

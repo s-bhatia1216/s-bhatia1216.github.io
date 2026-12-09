@@ -2,8 +2,8 @@
 layout: page
 title: "Mt. Rainier Railroad Control System"
 description: "A closed-loop railroad safety system run by a 6502 computer built from scratch"
-importance: 1
-category: robotics
+importance: 4
+category: robotics and machine learning
 ---
 
 **Feb to May 2026** &nbsp;|&nbsp; MAE 412 (Microprocessors) capstone &nbsp;|&nbsp; _6502 Assembly, Arduino C++, Python_

@@ -2,8 +2,8 @@
 layout: page
 title: "Airbnb Price Prediction"
 description: "End-to-end regression on 50,000+ NYC listings"
-importance: 5
-category: ml
+importance: 9
+category: robotics and machine learning
 ---
 
 **Jul – Aug 2024** &nbsp;|&nbsp; _Python, Pandas, scikit-learn, Seaborn_
