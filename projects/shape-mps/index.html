@@ -19,7 +19,7 @@
     <span class="k">else</span> <span class="sh">'</span><span class="s">cuda</span><span class="sh">'</span> <span class="k">if</span> <span class="n">torch</span><span class="p">.</span><span class="n">cuda</span><span class="p">.</span><span class="nf">is_available</span><span class="p">()</span>
     <span class="k">else</span> <span class="sh">'</span><span class="s">cpu</span><span class="sh">'</span>
 <span class="p">)</span>
-</code></pre></div></div> <h2 id="keeping-everyone-else-working">Keeping everyone else working</h2> <p>The change only takes the new path when the tensor is actually on MPS. On NVIDIA GPUs and on plain CPUs, the original code runs untouched, so existing users see no difference. I ran the text-to-3D and image-to-3D example notebooks end to end on an M4 Pro and an M4 Max (macOS 15.4), and compared the 3D meshes from 25+ diffusion sampling runs across CUDA and MPS to confirm the generated geometry didn’t regress.</p> <h2 id="results">Results</h2> <table> <thead> <tr> <th>Setup</th> <th>Default image-to-3D generation</th> </tr> </thead> <tbody> <tr> <td>Mac mini (M4 Pro), CPU fallback (before)</td> <td>about 4 hours</td> </tr> <tr> <td>Mac mini (M4 Pro), GPU via MPS (after)</td> <td>just under 4 minutes</td> </tr> </tbody> </table> <p>The whole change is 53 lines added and 10 removed across four files: the diffusion helper and the three example notebooks.</p> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Sonal Bhatia. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. Last updated: October 14, 2026. </div> </footer> <script>
+</code></pre></div></div> <h2 id="keeping-everyone-else-working">Keeping everyone else working</h2> <p>The change only takes the new path when the tensor is actually on MPS. On NVIDIA GPUs and on plain CPUs, the original code runs untouched, so existing users see no difference. I ran the text-to-3D and image-to-3D example notebooks end to end on an M4 Pro and an M4 Max (macOS 15.4), and compared the 3D meshes from 25+ diffusion sampling runs across CUDA and MPS to confirm the generated geometry didn’t regress.</p> <h2 id="results">Results</h2> <table> <thead> <tr> <th>Setup</th> <th>Default image-to-3D generation</th> </tr> </thead> <tbody> <tr> <td>Mac mini (M4 Pro), CPU fallback (before)</td> <td>about 4 hours</td> </tr> <tr> <td>Mac mini (M4 Pro), GPU via MPS (after)</td> <td>just under 4 minutes</td> </tr> </tbody> </table> <p>The whole change is 53 lines added and 10 removed across four files: the diffusion helper and the three example notebooks.</p> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Sonal Bhatia. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. Last updated: December 09, 2026. </div> </footer> <script>
   window.alFolio = {
     compatBootstrap: false
   };
@@ -90,6 +90,18 @@ ninja.data = [{
           section: "News",},{id: "news-started-research-in-the-self-organizing-swarms-amp-amp-robotics-lab-on-the-tumblenauts-microgravity-inspection-robots-ahead-of-a-zerog-parabolic-flight-test-in-november",
           title: 'Started research in the Self-Organizing Swarms &amp;amp;amp; Robotics Lab on the Tumblenauts microgravity...',
           description: "",
+          section: "News",},{id: "news-our-hurricane-pinn-work-was-presented-by-prof-beeson-at-the-siam-conference-on-mathematics-of-data-science-in-salt-lake-city-see-research",
+          title: 'Our hurricane PINN work was presented by Prof. Beeson at the SIAM Conference...',
+          description: "",
+          section: "News",},{id: "news-four-tumblenauts-flew-in-microgravity-on-a-parabolic-flight-16-parabolas-six-4k-cameras-and-a-lot-of-footage-to-reconstruct-rocket",
+          title: 'Four Tumblenauts flew in microgravity on a parabolic flight: 16 parabolas, six 4K...',
+          description: "",
+          section: "News",},{id: "news-submitted-my-second-senior-independent-work-the-calm-before-the-storm-designing-a-physics-informed-neural-network-pipeline-for-hurricane-vortex-initialization-with-prof-beeson-see-the-project",
+          title: 'Submitted my second senior independent work, The Calm Before the Storm: Designing a...',
+          description: "",
+          section: "News",},{id: "news-reconstructed-all-16-parabolas-of-the-tumblenauts-flight-in-3d-at-25-hz-replayed-collision-safety-filters-on-the-real-trajectories-and-ran-the-thruster-veto-on-hardware-code-is-public-see-the-project",
+          title: 'Reconstructed all 16 parabolas of the Tumblenauts flight in 3D at 25 Hz,...',
+          description: "",
           section: "News",},{id: "projects-airbnb-price-prediction",
           title: 'Airbnb Price Prediction',
           description: "End-to-end regression on 50,000+ NYC listings",
@@ -115,6 +127,11 @@ ninja.data = [{
           description: "Multi-objective CubeSat orbit design for the Hellenic Space Dawn mission",
           section: "Projects",handler: () => {
               window.location.href = "/projects/ga-orbit/";
+            },},{id: "projects-matrix-orbit-operations-as-an-optimal-control-problem",
+          title: 'MATRIX Orbit Operations as an Optimal Control Problem',
+          description: "State-constrained optimal control of a magnetotail spacecraft&#39;s orbit, verified against Pontryagin&#39;s Maximum Principle",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/matrix-optimal-control/";
             },},{id: "projects-matrix-heliophysics-mission",
           title: 'MATRIX Heliophysics Mission',
           description: "Project manager for an 8-spacecraft MIDEX-class constellation design",
@@ -135,6 +152,11 @@ ninja.data = [{
           description: "HOG+SVM vs. Faster R-CNN vs. DETR vs. YOLO+SAM2 on hard negatives",
           section: "Projects",handler: () => {
               window.location.href = "/projects/pedestrian/";
+            },},{id: "projects-the-calm-before-the-storm-a-pinn-pipeline-for-hurricane-vortex-initialization",
+          title: 'The Calm Before the Storm: A PINN Pipeline for Hurricane Vortex Initialization',
+          description: "Senior independent work: re-engineering a physics-informed neural network pipeline that initializes WRF hurricane forecasts",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/pinn-pipeline/";
             },},{id: "projects-mt-rainier-railroad-control-system",
           title: 'Mt. Rainier Railroad Control System',
           description: "A closed-loop railroad safety system run by a 6502 computer built from scratch",
@@ -160,9 +182,9 @@ ninja.data = [{
           description: "Swipe-to-invest stock discovery with Claude-powered analysis",
           section: "Projects",handler: () => {
               window.location.href = "/projects/stockswipe/";
-            },},{id: "projects-vision-based-collision-safety-for-the-tumblenauts-swarm",
-          title: 'Vision-Based Collision Safety for the Tumblenauts Swarm',
-          description: "Keeping a swarm of tiny, randomly tumbling space-inspection robots from colliding",
+            },},{id: "projects-tumblenauts-tracking-a-robot-swarm-in-microgravity",
+          title: 'Tumblenauts: Tracking a Robot Swarm in Microgravity',
+          description: "Six-camera 3D reconstruction and collision safety filters for free-flying robots, validated on a zero-g flight",
           section: "Projects",handler: () => {
               window.location.href = "/projects/tumblenauts/";
             },},{

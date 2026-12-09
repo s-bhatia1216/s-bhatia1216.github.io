@@ -1,0 +1,231 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> MATRIX Orbit Operations as an Optimal Control Problem | Sonal Bhatia </title> <meta name="author" content="Sonal Bhatia"> <meta name="description" content="State-constrained optimal control of a magnetotail spacecraft's orbit, verified against Pontryagin's Maximum Principle"> <meta name="keywords" content="Sonal Bhatia, Princeton, robotics, aerospace, machine learning, data assimilation, particle filters, Apple Silicon"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%9A%80&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://s-bhatia1216.github.io/projects/matrix-optimal-control/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> <link rel="stylesheet" href="/assets/al_email_protect/css/email-protect.css"> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Sonal</span> Bhatia </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item "> <a class="nav-link" href="/resume/">resume </a> </li> <li class="nav-item "> <a class="nav-link" href="/research/">research </a> </li> <li class="nav-item active"> <a class="nav-link" href="/projects/">projects <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/teaching/">teaching </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">MATRIX Orbit Operations as an Optimal Control Problem</h1> <p class="post-description">State-constrained optimal control of a magnetotail spacecraft's orbit, verified against Pontryagin's Maximum Principle</p> </header> <article> <table> <tbody> <tr> <td> <strong>Fall 2026</strong>  </td> <td>  MAE 546 / ECE 525 (Optimal Control) final project  </td> <td>  <em>Optimal control, Pontryagin’s Maximum Principle, direct collocation, CasADi, IPOPT, Python</em> </td> </tr> </tbody> </table> <p>Builds on the <a href="/projects/matrix/">MATRIX mission design</a> from MAE 342.</p> <p> <a class="btn btn-sm z-depth-0" role="button" href="/assets/pdf/projects/matrix_optimal_control_paper.pdf" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-pdf"></i> Paper</a> <a class="btn btn-sm z-depth-0" role="button" href="https://github.com/s-bhatia1216/optimal-control" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Code</a> </p> <p>MATRIX is an eight-spacecraft constellation concept for studying Earth’s magnetotail from a highly elliptical 24-hour orbit. Each orbit, a spacecraft has to split its time between collecting science, downlinking during a short contact near perigee, and keeping its battery inside its allowed depth of discharge, with a 4.4-hour eclipse at apogee where the science is most valuable. The team design report schedules this with fixed modes, including a rule that turns the instruments off in eclipse.</p> <p>This project poses one orbit as a periodic, time-varying optimal control problem with battery and data-storage state constraints, solves it numerically, and shows that the numerical solution reproduces every structural prediction of Pontryagin’s Maximum Principle. At the design report’s nominal parameters, allowing science in eclipse raises the science return by <strong>29.5%</strong> for about 2% of battery capacity.</p> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/projects/matrix-oc/fig2_s1_solution-480.webp 480w,/assets/img/projects/matrix-oc/fig2_s1_solution-800.webp 800w,/assets/img/projects/matrix-oc/fig2_s1_solution-1400.webp 1400w," type="image/webp" sizes="95vw"></source> <img src="/assets/img/projects/matrix-oc/fig2_s1_solution.png" class="img-fluid rounded z-depth-1" width="100%" height="auto" title="Optimal solution for the battery-limited case" loading="eager" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> <div class="caption"> Battery and control histories for the battery-limited case, against the design report's fixed-mode baseline. The gray band is the eclipse at apogee; the green bands are the ground contact at perigee. Eclipse science is rationed to exactly what the energy budget allows. </div> <h2 id="the-problem">The problem</h2> <ul> <li> <strong>States:</strong> battery energy (Wh) and stored data (Mbit).</li> <li> <strong>Controls:</strong> science on or off (allowed only inside the science region of interest, beyond 6 Earth radii), transmit on or off (allowed only in the 1-hour ground contact), and a power-dump fraction that sheds excess solar input when the battery is full.</li> <li> <strong>Constraints:</strong> battery between a depth-of-discharge floor and full capacity, data between zero and the storage limit, and periodicity so the end of one orbit matches the start of the next.</li> <li> <strong>Objective:</strong> maximize weighted science collected per orbit, with a uniform weight and an apogee-weighted variant.</li> <li> <strong>Five cases:</strong> nominal, a battery-limited stress case (end-of-life capacity, maximum depth of discharge 0.36), and a downlink-limited stress case (contact cut to 0.5 h), each with both science weights.</li> </ul> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/projects/matrix-oc/fig1_timeline-480.webp 480w,/assets/img/projects/matrix-oc/fig1_timeline-800.webp 800w,/assets/img/projects/matrix-oc/fig1_timeline-1400.webp 1400w," type="image/webp" sizes="95vw"></source> <img src="/assets/img/projects/matrix-oc/fig1_timeline.png" class="img-fluid rounded z-depth-1" width="100%" height="auto" title="One orbit" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> <div class="caption"> One orbit: the science region, the eclipse at apogee, and the ground contact at perigee. </div> <h2 id="approach">Approach</h2> <ol> <li>Built the orbit timeline from the design report’s Keplerian elements: period 24.009 h, eclipse 4.356 h centered on apogee, contact 1 h centered on perigee, science region 19.14 h per orbit.</li> <li>Reconstructed the design report’s fixed-mode policy and audited it. It is not power-feasible as written: it must shed 2198 Wh per orbit (78% of available solar), which motivated the explicit dump control.</li> <li>Transcribed the problem by direct collocation in CasADi and solved it with IPOPT on a mesh snapped to the eclipse, contact, and region boundaries. The dynamics are piecewise constant in time, so the snapped trapezoidal mesh is an exact transcription, which the mesh-error study confirms.</li> <li>Derived the first-order necessary conditions by hand: Hamiltonian, switching functions, bang-bang structure, interior dump control on the full-battery boundary arc, costate jump conditions at the state-constraint junctions, singular arcs, and periodic transversality.</li> <li>Extracted costates from the solver’s multipliers and compared them with the hand-derived predictions. The problem is a linear program, so the optimal control is not unique on singular arcs; a two-stage lexicographic polish picks a clean representative for plotting while the first-stage duals are kept for every PMP check.</li> <li>Ran sensitivity sweeps over depth of discharge, battery capacity, eclipse duration, downlink rate, and contact duration to locate the feasibility and binding boundaries around the design point.</li> </ol> <h2 id="key-results">Key results</h2> <table> <thead> <tr> <th>Case</th> <th>Binding constraint</th> <th>Baseline science (Mbit)</th> <th>Optimal science (Mbit)</th> <th>Gain</th> </tr> </thead> <tbody> <tr> <td>Nominal</td> <td>Full battery (dump)</td> <td>335.4</td> <td>434.3</td> <td>+29.5%</td> </tr> <tr> <td>Battery-limited</td> <td>Depth-of-discharge floor</td> <td>335.4</td> <td>380.7</td> <td>+13.5%</td> </tr> <tr> <td>Downlink-limited</td> <td>0.5 h contact</td> <td>335.4</td> <td>356.2</td> <td>+6.2%</td> </tr> </tbody> </table> <ul> <li>In the nominal case the optimal schedule runs science through the entire eclipse. The design report’s eclipse-off rule costs 29.5% of the science.</li> <li>In the battery-limited case the optimum rations eclipse science to 1.995 h of 4.356 h, exactly the amount the energy budget allows, and places it at apogee when science there is weighted higher.</li> <li>Every PMP prediction is reproduced by the solver multipliers: bang-bang agreement on 100% of the mesh, costate jumps equal to the bound multipliers to 1e-13, periodic costates to 1e-15, and the hand-derived costate value on the battery-constrained arc matched to within 1e-8 relative error.</li> <li>Sensitivity: the end-of-life battery sits inside the band where the depth-of-discharge floor binds, and the worst-case eclipse is 0.13 h from infeasibility. The downlink has 1.7x margin in both rate and contact time.</li> </ul> <div class="row mt-3"> <div class="col-sm-6 mt-3 mt-md-0"> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/projects/matrix-oc/fig3_costate_jumps-480.webp 480w,/assets/img/projects/matrix-oc/fig3_costate_jumps-800.webp 800w,/assets/img/projects/matrix-oc/fig3_costate_jumps-1400.webp 1400w," type="image/webp" sizes="95vw"></source> <img src="/assets/img/projects/matrix-oc/fig3_costate_jumps.png" class="img-fluid rounded z-depth-1" width="100%" height="auto" title="Costate jumps" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> </div> <div class="col-sm-6 mt-3 mt-md-0"> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/projects/matrix-oc/fig4_switching-480.webp 480w,/assets/img/projects/matrix-oc/fig4_switching-800.webp 800w,/assets/img/projects/matrix-oc/fig4_switching-1400.webp 1400w," type="image/webp" sizes="95vw"></source> <img src="/assets/img/projects/matrix-oc/fig4_switching.png" class="img-fluid rounded z-depth-1" width="100%" height="auto" title="Switching functions" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> </div> </div> <div class="caption"> Verification against Pontryagin's Maximum Principle. Left: costate jumps at the state-constraint junctions match the bound multipliers. Right: switching functions recovered from the solver multipliers reproduce the bang-bang schedule. </div> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/projects/matrix-oc/fig6_sensitivity-480.webp 480w,/assets/img/projects/matrix-oc/fig6_sensitivity-800.webp 800w,/assets/img/projects/matrix-oc/fig6_sensitivity-1400.webp 1400w," type="image/webp" sizes="95vw"></source> <img src="/assets/img/projects/matrix-oc/fig6_sensitivity.png" class="img-fluid rounded z-depth-1" width="100%" height="auto" title="Sensitivity" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> <div class="caption"> Feasibility and binding boundaries in battery capacity, eclipse duration, downlink rate, and contact time around the design point. </div> <h2 id="what-i-did">What I did</h2> <ul> <li>Formulated the optimal control problem and resolved parameter inconsistencies in the source design report.</li> <li>Wrote the full pipeline in Python: orbit geometry, baseline policy audit, CasADi/IPOPT collocation with multiplier extraction, PMP checks, sweeps, and figure generation, driven by YAML configs and covered by a pytest suite.</li> <li>Derived the necessary conditions by hand and designed the verification so that solver-consistency checks are kept separate from independent predictions.</li> <li>Wrote the 6-page IEEE-format paper.</li> </ul> <h2 id="tools">Tools</h2> <p>Python 3.11, CasADi, IPOPT, NumPy, SciPy, Matplotlib, pytest, LaTeX (IEEEtran)</p> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Sonal Bhatia. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. Last updated: December 09, 2026. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-resume",
+          title: "resume",
+          description: "The one-page version.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/resume/";
+          },
+        },{id: "nav-research",
+          title: "research",
+          description: "Theses and independent work. Current projects are listed below.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/research/";
+          },
+        },{id: "nav-projects",
+          title: "projects",
+          description: "Things I have built, from 6502 assembly to satellite constellations.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-teaching",
+          title: "teaching",
+          description: "Teaching, tutoring, and giving back.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/teaching/";
+          },
+        },{id: "nav-cv",
+          title: "CV",
+          description: "The full version.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "news-filed-a-pull-request-to-openai-s-shap-e-enabling-apple-silicon-gpu-acceleration-cutting-image-to-3d-inference-from-4-hours-to-under-4-minutes",
+          title: 'Filed a pull request to OpenAI’s Shap-E enabling Apple Silicon GPU acceleration, cutting...',
+          description: "",
+          section: "News",},{id: "news-built-nani-a-voice-first-medication-companion-for-elderly-patients-at-hackprinceton-fall-2025-rocket",
+          title: 'Built NANI, a voice-first medication companion for elderly patients, at HackPrinceton Fall 2025....',
+          description: "",
+          section: "News",},{id: "news-submitted-my-senior-thesis-multi-particle-control-for-nonlinear-data-assimilation-in-chaotic-systems-see-research",
+          title: 'Submitted my senior thesis, Multi-Particle Control for Nonlinear Data Assimilation in Chaotic Systems....',
+          description: "",
+          section: "News",},{id: "news-presented-our-matrix-space-system-design-to-engineers-and-scientists-at-johns-hopkins-apl",
+          title: 'Presented our MATRIX space system design to engineers and scientists at Johns Hopkins...',
+          description: "",
+          section: "News",},{id: "news-back-at-apple-in-cupertino-for-the-summer-as-an-ai-performance-engineer-intern-working-on-ml-inference-performance-for-next-gen-apple-silicon",
+          title: 'Back at Apple in Cupertino for the summer as an AI Performance Engineer...',
+          description: "",
+          section: "News",},{id: "news-started-research-in-the-self-organizing-swarms-amp-amp-robotics-lab-on-the-tumblenauts-microgravity-inspection-robots-ahead-of-a-zerog-parabolic-flight-test-in-november",
+          title: 'Started research in the Self-Organizing Swarms &amp;amp;amp; Robotics Lab on the Tumblenauts microgravity...',
+          description: "",
+          section: "News",},{id: "news-our-hurricane-pinn-work-was-presented-by-prof-beeson-at-the-siam-conference-on-mathematics-of-data-science-in-salt-lake-city-see-research",
+          title: 'Our hurricane PINN work was presented by Prof. Beeson at the SIAM Conference...',
+          description: "",
+          section: "News",},{id: "news-four-tumblenauts-flew-in-microgravity-on-a-parabolic-flight-16-parabolas-six-4k-cameras-and-a-lot-of-footage-to-reconstruct-rocket",
+          title: 'Four Tumblenauts flew in microgravity on a parabolic flight: 16 parabolas, six 4K...',
+          description: "",
+          section: "News",},{id: "news-submitted-my-second-senior-independent-work-the-calm-before-the-storm-designing-a-physics-informed-neural-network-pipeline-for-hurricane-vortex-initialization-with-prof-beeson-see-the-project",
+          title: 'Submitted my second senior independent work, The Calm Before the Storm: Designing a...',
+          description: "",
+          section: "News",},{id: "news-reconstructed-all-16-parabolas-of-the-tumblenauts-flight-in-3d-at-25-hz-replayed-collision-safety-filters-on-the-real-trajectories-and-ran-the-thruster-veto-on-hardware-code-is-public-see-the-project",
+          title: 'Reconstructed all 16 parabolas of the Tumblenauts flight in 3D at 25 Hz,...',
+          description: "",
+          section: "News",},{id: "projects-airbnb-price-prediction",
+          title: 'Airbnb Price Prediction',
+          description: "End-to-end regression on 50,000+ NYC listings",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/airbnb/";
+            },},{id: "projects-orbital-data-centers-1-gw-constellation-analyzer",
+          title: 'Orbital Data Centers: 1 GW Constellation Analyzer',
+          description: "Feasibility study and live simulator for a gigawatt-scale data center in space",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/constellation/";
+            },},{id: "projects-autonomous-obstacle-avoiding-drone",
+          title: 'Autonomous Obstacle-Avoiding Drone',
+          description: "A CrazyFlie that sees, dodges, and lands on its own",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/drone/";
+            },},{id: "projects-ml-based-fraud-detection",
+          title: 'ML-Based Fraud Detection',
+          description: "Kruskal MST clustering with a boosted decision stump",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/fraud/";
+            },},{id: "projects-genetic-algorithm-orbit-optimizer",
+          title: 'Genetic Algorithm Orbit Optimizer',
+          description: "Multi-objective CubeSat orbit design for the Hellenic Space Dawn mission",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/ga-orbit/";
+            },},{id: "projects-matrix-orbit-operations-as-an-optimal-control-problem",
+          title: 'MATRIX Orbit Operations as an Optimal Control Problem',
+          description: "State-constrained optimal control of a magnetotail spacecraft&#39;s orbit, verified against Pontryagin&#39;s Maximum Principle",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/matrix-optimal-control/";
+            },},{id: "projects-matrix-heliophysics-mission",
+          title: 'MATRIX Heliophysics Mission',
+          description: "Project manager for an 8-spacecraft MIDEX-class constellation design",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/matrix/";
+            },},{id: "projects-nani-ai-medicine-companion",
+          title: 'NANI: AI Medicine Companion',
+          description: "Built at HackPrinceton Fall 2025: IoT medication adherence for elderly patients",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/nani/";
+            },},{id: "projects-neuroboost",
+          title: 'NeuroBoost',
+          description: "A smartwatch concept that estimates cognitive state from wrist biosensors",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/neuroboost/";
+            },},{id: "projects-pedestrian-detection-benchmark",
+          title: 'Pedestrian Detection Benchmark',
+          description: "HOG+SVM vs. Faster R-CNN vs. DETR vs. YOLO+SAM2 on hard negatives",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/pedestrian/";
+            },},{id: "projects-the-calm-before-the-storm-a-pinn-pipeline-for-hurricane-vortex-initialization",
+          title: 'The Calm Before the Storm: A PINN Pipeline for Hurricane Vortex Initialization',
+          description: "Senior independent work: re-engineering a physics-informed neural network pipeline that initializes WRF hurricane forecasts",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/pinn-pipeline/";
+            },},{id: "projects-mt-rainier-railroad-control-system",
+          title: 'Mt. Rainier Railroad Control System',
+          description: "A closed-loop railroad safety system run by a 6502 computer built from scratch",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/railroad/";
+            },},{id: "projects-unwrapping-customer-delight",
+          title: 'Unwrapping Customer Delight',
+          description: "Bayesian regression discontinuity for the causal ROI of surprise gifts",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/rdd/";
+            },},{id: "projects-risc-v-processor-simulator",
+          title: 'RISC-V Processor Simulator',
+          description: "Functional and cycle-accurate pipelined RV64I simulator with caches",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/riscv/";
+            },},{id: "projects-gpu-acceleration-of-shap-e-on-apple-silicon",
+          title: 'GPU Acceleration of Shap-E on Apple Silicon',
+          description: "PR to OpenAI&#39;s Shap-E: 4+ hours → under 4 minutes",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/shape-mps/";
+            },},{id: "projects-stockswipe",
+          title: 'StockSwipe',
+          description: "Swipe-to-invest stock discovery with Claude-powered analysis",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/stockswipe/";
+            },},{id: "projects-tumblenauts-tracking-a-robot-swarm-in-microgravity",
+          title: 'Tumblenauts: Tracking a Robot Swarm in Microgravity',
+          description: "Six-camera 3D reconstruction and collision safety filters for free-flying robots, validated on a zero-g flight",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/tumblenauts/";
+            },},{
+        id: 'social-cv',
+        title: 'CV',
+        section: 'Socials',
+        handler: () => {
+          window.open("/assets/pdf/Sonal_Bhatia_CV.pdf", "_blank");
+        },
+      },{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%73%62%68%61%74%69%61%31%32%31%36@%67%6D%61%69%6C.%63%6F%6D", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/s-bhatia1216", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/sbhatia1216", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> <script defer src="/assets/al_email_protect/js/email-protect.js"></script> </body> </html>
