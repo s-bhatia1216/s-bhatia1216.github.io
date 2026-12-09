@@ -164,9 +164,10 @@ html.ascent-on .ascent-switch {
 .ascent-switch-back {
   display: none;
   position: fixed;
-  top: calc(env(safe-area-inset-top, 0px) + 68px);
+  top: calc(env(safe-area-inset-top, 0px) + 76px);
   right: 16px;
   gap: 5px;
+  color: #111;
   font-size: 0.8rem;
 }
 html.ascent-on .ascent-switch-back {
@@ -234,7 +235,7 @@ html.ascent-on .ascent-switch[aria-checked="true"]:hover .as-tag {
   /* The note still fits under the smaller tag, inside the creative header. */
   html.ascent-on .ascent-switch-back {
     display: flex;
-    top: calc(env(safe-area-inset-top, 0px) + 49px);
+    top: calc(env(safe-area-inset-top, 0px) + 56px);
     right: 68px;
     font-size: 0.72rem;
   }
