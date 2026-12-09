@@ -31,12 +31,12 @@ html.ascent-boot body > *:not(.ascent-switch) {
 }
 .ascent-switch svg {
   display: block;
-  width: 320px;
+  width: 236px;
   height: auto;
   overflow: visible;
 }
 .ascent-switch-state {
-  margin-right: 92px;
+  margin-right: 68px;
   padding: 4px 8px;
   border-radius: 3px;
   background: rgba(20, 22, 32, 0.86);
@@ -109,8 +109,8 @@ html.ascent-boot body > *:not(.ascent-switch) {
 /* Pointer: a gentle "click here" beside the tag, in professional mode only. */
 .ascent-switch-cue {
   position: absolute;
-  top: calc(var(--ascent-switch-top, 67px) + 30px);
-  right: 344px;
+  top: calc(var(--ascent-switch-top, 67px) + 22px);
+  right: 260px;
   z-index: 2147483000;
   display: flex;
   align-items: center;
@@ -187,9 +187,6 @@ html.ascent-on .ascent-switch-back {
     transform: translateY(-3px);
   }
 }
-html.ascent-on .ascent-switch svg {
-  width: 236px;
-}
 html.ascent-on .ascent-switch-state {
   display: none;
 }
@@ -201,17 +198,9 @@ html.ascent-on .ascent-switch[aria-checked="true"]:hover .as-tag {
   transform: translate(-22px, 0) rotate(-3deg);
 }
 
-/* Narrow screens: a smaller tag so it stays clear of the page text. */
+/* Narrow screens: a smaller pointer so it stays clear of the page text. */
 @media (max-width: 1199px) {
-  .ascent-switch svg {
-    width: 236px;
-  }
-  .ascent-switch-state {
-    margin-right: 68px;
-  }
   .ascent-switch-cue {
-    right: 260px;
-    top: calc(var(--ascent-switch-top, 67px) + 22px);
     font-size: 0.9rem;
   }
 }
@@ -224,8 +213,7 @@ html.ascent-on .ascent-switch[aria-checked="true"]:hover .as-tag {
     top: calc(env(safe-area-inset-top, 0px) + 3px);
     right: 64px;
   }
-  .ascent-switch svg,
-  html.ascent-on .ascent-switch svg {
+  .ascent-switch svg {
     width: 172px;
   }
   .ascent-switch-state,
