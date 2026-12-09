@@ -11,7 +11,6 @@ category: robotics
 I work under PhD candidate [Sneha Ramshanker](https://www.sneharamshanker.com/), who designed and built the Tumblenauts, is first author on the original Tumblenauts paper, and ran the flight campaign, in [Prof. Radhika Nagpal](https://www.radhikanagpal.org/)'s [SSR Lab](https://ssr.princeton.edu/). The work has two branches. The **3D reconstruction** branch is tooling for the lab: turning the flight footage into trajectories the lab can analyze. The **collision safety** branch is my final project for Safety-Critical Robotics and AI (ECE 532), taught by Prof. Jaime Fisac.
 
 <p>
-  <a class="btn btn-sm z-depth-0" role="button" href="https://github.com/s-bhatia1216/tumblenauts-3d-reconstruction" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Code</a>
   <a class="btn btn-sm z-depth-0" role="button" href="https://doi.org/10.1007/978-3-032-26123-6_20" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-book-open"></i> Original Tumblenauts paper (ANTS'26)</a>
   <a class="btn btn-sm z-depth-0" role="button" href="{{ '/assets/img/projects/tumblenauts/ants26_poster.jpg' | relative_url }}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-image"></i> Poster</a>
 </p>
