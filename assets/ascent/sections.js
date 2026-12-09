@@ -155,7 +155,7 @@ function research(host, c, domainName) {
   const papers = el("ul", "rs-list");
   for (const r of c.research.filter((x) => x.id !== "thesis")) {
     const li = el("li");
-    li.append(el("p", "nb-kicker", `${r.kind} · ${r.when} · ${r.pages} pages`), el("p", "rs-title", r.title));
+    li.append(el("p", "nb-kicker", r.pages ? `${r.kind} · ${r.when} · ${r.pages} pages` : `${r.kind} · ${r.when}`), el("p", "rs-title", r.title));
     if (!isTodo(r.result)) li.append(el("p", "rs-note", r.result));
     papers.append(li);
   }
@@ -170,7 +170,7 @@ function research(host, c, domainName) {
     d.append(el("h3", "ascent-h3", title), list);
     return d;
   };
-  more.append(col("Junior independent work", papers), col("In progress", now));
+  more.append(col("Independent work", papers), col("In progress", now));
   host.append(more, link(`${c.baseurl}/research/`, "All research on the professional site", "nb-link"));
 }
 
@@ -217,7 +217,7 @@ function catalog(host, c) {
       year: String(r.when).slice(-4),
       name: r.title,
       kind: r.kind,
-      lines: [`Advisor: ${r.advisor}`, `${r.pages} pages`, isTodo(r.result) ? "" : r.result].filter(Boolean),
+      lines: [`Advisor: ${r.advisor}`, r.pages ? `${r.pages} pages` : "", isTodo(r.result) ? "" : r.result].filter(Boolean),
       href: r.pdf ? c.baseurl + r.pdf : null,
     })),
     ...c.honors.map((h, i) => ({

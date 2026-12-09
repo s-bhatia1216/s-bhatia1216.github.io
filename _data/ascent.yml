@@ -75,13 +75,27 @@ sections:
 # Notebook fields for each project, keyed by its file name in _projects/.
 # "human" is the "why it matters to people" line.
 projects:
+  pinn-pipeline:
+    domains: [ml, systems, astro]
+    year: 2026
+    objective: Make an inherited hurricane-reconstruction PINN modifiable, including its physics, without changing a single inherited number, then run a controlled experimental program on it.
+    approach: A four-repository pipeline from HAFS data to WRF verification, a registered physics library where every equation set is a flag, provenance in every checkpoint, and a lineage registry where every arm is its parent plus one change.
+    result: 28 versioned arms and 200+ trained seeds; nine initial fields built for WRF; results presented at SIAM MDS 2026. My second senior independent work.
+    human: Hurricane track forecasts have improved for decades, but intensity forecasts have not, because the storm core is poorly observed. A better initial field is where that starts.
   tumblenauts:
     domains: [robotics, ml, astro]
     year: 2026
-    objective: Keep a swarm of small, randomly tumbling inspection robots from colliding in a cramped microgravity space.
-    approach: A five-camera 3D tracker (audio-synced to within half a frame, AprilTags over 150,000+ frames, SAM 2 segmentation) as the base for a safety filter.
-    result: In progress. Each robot stays visible to at least one camera 81 to 88% of the time; the fleet flies on a ZeroG parabolic flight in November 2026.
+    objective: Track four free-flying robots through sixteen parabolas of a zero-g flight, then keep them from colliding using only what the cameras see.
+    approach: A six-camera pipeline (AprilTags, audio sync, SAM 2 masks, tiered triangulation, a free-fall smoother) giving 25 Hz 3D tracks with an error bound on every row, and a family of reachable-set and evasive safety filters tested in simulation, in replay on the flight, and on the robots' firmware.
+    result: Every parabola reconstructed; the one collision resolved to 1.8 cm. Filter E removes the near-misses that coast-only filters cannot, and the veto cuts a burn on hardware in 6 ms. The limit is camera coverage, not filter design.
     human: Small robots could help watch over the habitats astronauts live in, but only if they can share that space safely.
+  matrix-optimal-control:
+    domains: [astro, ml]
+    year: 2026
+    objective: Find the best way for a MATRIX spacecraft to split each 24-hour orbit between science, downlink, and battery.
+    approach: One orbit as a periodic, state-constrained optimal control problem, solved by direct collocation in CasADi and checked term by term against Pontryagin's Maximum Principle.
+    result: Running science through the eclipse raises the science return 29.5% over the design report's fixed-mode rules, for about 2% of battery capacity. Every PMP prediction reproduced by the solver multipliers.
+    human: A schedule rule written for safety was quietly costing the mission a third of its science.
   railroad:
     domains: [robotics, systems]
     year: 2026
@@ -220,6 +234,16 @@ offduty: "Outside of research and work: rockets, hackathons, building computers 
 # Research, as notebook entries. These mirror _bibliography/papers.bib by hand;
 # update both when you add a paper.
 research:
+  - id: iw2
+    kind: Senior independent work
+    title: Re-engineering a Physics-Informed Neural Network for Hurricane Forecast Initialization
+    when: Dec 2026
+    domains: [ml, systems, astro]
+    advisor: Prof. Ryne Beeson
+    objective: Make a hurricane-reconstruction PINN modifiable and reproducible, then run a controlled experimental program on it.
+    approach: A four-repository pipeline from HAFS data to WRF verification, with a registered physics library, provenance in every checkpoint, and a lineage registry.
+    result: 28 arms and 200+ seeds on sampling, network, loss, observations, and physics; nine initial fields built for WRF; results presented at SIAM MDS 2026.
+    human: A better initial field for the storm core is where better intensity forecasts start.
   - id: thesis
     kind: Senior thesis
     title: Multi-Particle Control for Nonlinear Data Assimilation in Chaotic Systems
@@ -256,9 +280,9 @@ research:
 # Ongoing work, shown without results until there are published findings.
 current:
   - name: Self-Organizing Swarms & Robotics Lab
-    detail: Building the ZeroG flight-approved Tumblenauts with PhD candidate Sneha Ramshanker in Prof. Radhika Nagpal's lab.
+    detail: Vision tracking and collision safety for the Tumblenauts with PhD candidate Sneha Ramshanker in Prof. Radhika Nagpal's lab. Four robots flew on a parabolic flight in November 2026; the final write-up and a live camera-in-the-loop veto demonstration are in progress.
   - name: Prof. Ryne Beeson's group
-    detail: Physics-informed neural networks for initializing tropical cyclone forecasts. In progress.
+    detail: Physics-informed neural networks for initializing tropical cyclone forecasts. Second senior independent work completed December 2026; the experimental program continues.
 
 # People and leadership: one embroidered patch each, with a short story.
 patches:

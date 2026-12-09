@@ -12,12 +12,12 @@ nav_order: 1
 ### Current
 
 **[Self-Organizing Swarms & Robotics (SSR) Lab](https://ssr.princeton.edu/)** · PI: [Prof. Radhika Nagpal](https://www.radhikanagpal.org/) · Aug 2026 to present<br>
-Building the ZeroG flight-approved fleet of Tumblenauts microgravity inspection robots under PhD candidate [Sneha Ramshanker](https://www.sneharamshanker.com/), ahead of a ZeroG parabolic flight test in November 2026. I built the multi-camera vision pipeline that tracks the swarm in 3D: five 4K cameras synchronized to within half a frame (±8.3 ms) using audio and clock-drift correction, AprilTag identification over 150,000+ frames, and robot segmentation with SAM 2. See the [Tumblenauts project]({{ '/projects/tumblenauts/' | relative_url }}).
+Vision tracking and collision safety for the Tumblenauts microgravity inspection robots, under PhD candidate [Sneha Ramshanker](https://www.sneharamshanker.com/). Four robots flew on a parabolic flight on November 20, 2026 (16 parabolas, six 4K cameras). I built the six-camera pipeline that turns that footage into 25 Hz 3D trajectories for every robot, with a trust tier and an error bound on every row, and used them to test a family of collision safety filters, from reachable-set vetoes to an evasive filter equivalent to one derived from Hamilton–Jacobi reachability, in simulation, in replay on the real flight trajectories, and as a thruster veto gate on the robots' firmware. The safety half is also my final project for Safety-Critical Robotics and AI (ECE 532). See the [Tumblenauts project]({{ '/projects/tumblenauts/' | relative_url }}).
 
 **[Prof. Ryne Beeson](https://mae.princeton.edu/people/faculty/beeson)'s [group](https://beeson.princeton.edu/)** · Aug 2026 to present<br>
-Physics-informed neural networks for tropical cyclone vortex initialization. The network is trained to fit observations and the governing vortex dynamics jointly, with physical constraints built into the loss, to improve on purely data-driven baselines.
+Physics-informed neural networks as a surrogate for the initial fields of a tropical cyclone forecast: the network reconstructs Hurricane Fiona's core from the HAFS analysis with the governing equations enforced as a loss, and the reconstruction initializes a WRF forecast. My second senior independent work, completed December 4, 2026, re-engineered the inherited research code into a modular, reproducible four-repository pipeline and ran a 28-arm experimental program on it. The results were presented by Prof. Beeson at the SIAM Conference on Mathematics of Data Science on November 17, 2026. See the [PINN pipeline project]({{ '/projects/pinn-pipeline/' | relative_url }}).
 
-### Theses and reports
+### Theses, reports, and talks
 
 <div class="publications">
 

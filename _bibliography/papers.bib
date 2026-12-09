@@ -1,6 +1,34 @@
 ---
 ---
 
+@techreport{bhatia2026iw2,
+  abbr        = {IW},
+  type        = {Senior Independent Work},
+  title       = {Re-engineering a Physics-Informed Neural Network for Hurricane Forecast Initialization},
+  author      = {Bhatia, Sonal},
+  institution = {Princeton University, Department of Mechanical \& Aerospace Engineering},
+  year        = {2026},
+  month       = dec,
+  note        = {Advisor: Prof. Ryne Beeson. With Shay Gilpin and Hunter Camp. A second senior thesis, completed December 4, 2026.},
+  abstract    = {A physics-informed neural network reconstructs the three-dimensional structure of Hurricane Fiona from the HAFS analysis with the governing equations of the atmosphere enforced as a loss term; the reconstruction is blended into HAFS and used to initialize a WRF forecast. The work re-engineers an inherited monolithic research script into a four-repository pipeline (preprocessing, training, WRF, verification) whose default path is bit-identical to the original, with a registered physics library in which every equation set and closure is a flag, provenance in every checkpoint, and a lineage registry in which every experiment arm is its parent plus one named change. On that infrastructure, 28 versioned arms and more than 200 trained seeds examine sampling, network design, loss weights, observations, and physics variants, showing among other things that the inner-core structure comes from the Fourier feature basis unless the moist physics is made differentiable, that a condensation gate was saturating float32 and acting as a hard step, and that sampling density does what loss weights cannot. Nine initial fields were built from the reconstructions for WRF, and the results fed a talk at SIAM MDS 2026.},
+  html        = {https://s-bhatia1216.github.io/projects/pinn-pipeline/},
+  selected    = {true},
+  bibtex_show = {true}
+}
+
+@misc{beeson2026siam,
+  abbr        = {SIAM},
+  type        = {Conference talk},
+  title       = {Tropical Cyclone Forecasting with Physics-based Machine Learning},
+  author      = {Beeson, Ryne and Melka, Gabriel and Camp, Hunter and Bhatia, Sonal and Gilpin, Shay and Vecchi, Gabriel},
+  howpublished = {SIAM Conference on Mathematics of Data Science (MDS26), Salt Lake City, UT},
+  year        = {2026},
+  month       = nov,
+  note        = {Talk given by Prof. Beeson on November 17, 2026. The PINN reconstructions, experiment program, and figures in the talk come from my senior independent work.},
+  html        = {https://s-bhatia1216.github.io/projects/pinn-pipeline/},
+  bibtex_show = {true}
+}
+
 @thesis{bhatia2026thesis,
   abbr        = {Thesis},
   type        = {B.S.E. Senior Thesis},

@@ -10,6 +10,8 @@ category: space
 
 Project manager for the 16-person Magnetotail Systems Laboratory team
 
+Follow-up: in Fall 2026 I reformulated one orbit of MATRIX operations as a [state-constrained optimal control problem]({{ '/projects/matrix-optimal-control/' | relative_url }}) for MAE 546, finding a 29.5% science gain over the design report's fixed-mode schedule.
+
 <p>
   <a class="btn btn-sm z-depth-0" role="button" href="{{ '/assets/pdf/projects/matrix_fdr_slides.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-person-chalkboard"></i> Final Design Review slides</a>
   <a class="btn btn-sm z-depth-0" role="button" href="{{ '/assets/pdf/projects/matrix_fdr_report.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-pdf"></i> Final Design Report</a>

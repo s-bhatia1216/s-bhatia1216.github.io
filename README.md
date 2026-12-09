@@ -75,7 +75,7 @@ Push to `main`. The GitHub Actions workflow in `.github/workflows/deploy.yml` bu
 
 - **Curiosities**: the three entries in `curiosities` are placeholders. The "Questions I'm chasing" list stays hidden until at least one is filled in.
 - **"For people" lines**: drafted from the project pages; review the `human` lines in `projects` and on the thesis in `research`.
-- **Claims kept out until confirmed**: MATRIX recognition (outstanding leader, oral presenter), NANI's 98% detection and 99% uptime figures, NeuroBoost model details, and the Tumblenauts tumbling-target motion planner. The PINN cyclone work is shown as in progress with no results.
+- **Claims kept out until confirmed**: MATRIX recognition (outstanding leader, oral presenter), NANI's 98% detection and 99% uptime figures, NeuroBoost model details, and the Tumblenauts tumbling-target motion planner. The Tumblenauts page quotes only the numbers in the repo's own portfolio notes and never the lab's flight science; the flywheel evade is simulation-only. The PINN report PDF is not linked yet (the entry in `papers.bib` has no `pdf`).
 - **Publications**: `research` in `_data/ascent.yml` mirrors `papers.bib` by hand.
 - **Lighthouse**: not yet run on creative mode. The Lighthouse CLI needs an Apple Silicon build of Node (`brew install node`), or run it in Chrome DevTools on the live site.
 - **Old commits**: earlier commits that contained a phone number are still reachable on GitHub by their hashes.
