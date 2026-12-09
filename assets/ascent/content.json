@@ -50,6 +50,5 @@ sitemap: false
   "patches": {{ a.patches | jsonify }},
   "flightlog": {{ a.flightlog | jsonify }},
   "honors": {{ a.honors | jsonify }},
-  "curiosities": {{ a.curiosities | jsonify }},
   "contact": {{ a.contact | jsonify }}
 }

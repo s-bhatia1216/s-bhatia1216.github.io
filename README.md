@@ -38,7 +38,6 @@ Each fact lives in one place. Edit these files and rebuild; never edit layout co
 - `offduty`, `research`, `current`: the Research section. `research` mirrors `papers.bib` by hand, so update both when you add a paper.
 - `patches` and `flightlog`: the Crews and patches section. Each patch picks a `motif`: `rocket`, `moon`, `constellation`, or `lamp`.
 - `honors`: awards for the star catalog (publications are added from `research`).
-- `curiosities`: questions you're chasing.
 - `contact`: emails, links, and the resume PDF (opened in an on-page viewer).
 
 Any value that starts with `TODO` is treated as a placeholder and hidden in creative mode.
@@ -50,10 +49,10 @@ Creative mode reads everything through `assets/ascent/content.json`, which Jekyl
 - `_plugins/ascent_switch.rb` adds the switch to the home page at build time (the theme's layouts live in a gem, so nothing is overridden). The home page loads only `switch.js` and `switch.css` (about 3 KB gzipped) until creative mode is turned on; other pages load nothing extra.
 - Everything else in `assets/ascent/` loads only when someone turns creative mode on:
   - `ascent.js` builds the view and handles the crossfade; the professional page underneath is covered, never edited.
-  - `sky.js` turns scrolling into sky color, picks ink or starlight text to keep WCAG AA contrast at every altitude, fades in the starfield, and runs the altimeter.
-  - `chart.js` draws the star chart; `sections.js` fills the other sections; `lorenz.js`, `patches.js`, `pipeline.js`, and `orbit.js` draw the figures.
+  - `sky.js` turns scrolling into sky color (a night launch: navy at the pad to near-black in orbit), keeps text at WCAG AA contrast at every altitude, scales the starfield, and runs the altimeter.
+  - `chart.js` draws the star chart; `sections.js` fills the other sections; `lorenz.js`, `patches.js`, and `pipeline.js` draw the figures.
 - No libraries: plain JavaScript, SVG, and Canvas. Fonts (Bricolage Grotesque, Spectral, Martian Mono, Courier Prime) come from Google Fonts in creative mode only.
-- Motion is calm and optional. In creative mode only the star chart twinkles; the Lorenz figure draws once; the pipeline and orbit toy move when you press a button. With reduced motion turned on, nothing animates.
+- Motion is calm and optional. In creative mode only the star chart twinkles; the Lorenz figure draws once; the pipeline moves when you press a button. With reduced motion turned on, nothing animates.
 
 ## Running locally
 
@@ -73,7 +72,6 @@ Push to `main`. The GitHub Actions workflow in `.github/workflows/deploy.yml` bu
 
 ## Open TODOs
 
-- **Curiosities**: the three entries in `curiosities` are placeholders. The "Questions I'm chasing" list stays hidden until at least one is filled in.
 - **"For people" lines**: drafted from the project pages; review the `human` lines in `projects` and on the thesis in `research`.
 - **Claims kept out until confirmed**: MATRIX recognition (outstanding leader, oral presenter), NANI's 98% detection and 99% uptime figures, NeuroBoost model details, and the Tumblenauts tumbling-target motion planner. The Tumblenauts page quotes only the numbers in the repo's own portfolio notes and never the lab's flight science; the flywheel evade is simulation-only.
 - **Publications**: `research` in `_data/ascent.yml` mirrors `papers.bib` by hand.

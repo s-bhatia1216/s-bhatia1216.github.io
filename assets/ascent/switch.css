@@ -167,7 +167,7 @@ html.ascent-on .ascent-switch {
   top: calc(env(safe-area-inset-top, 0px) + 76px);
   right: 16px;
   gap: 5px;
-  color: #111;
+  color: #eef0f7;
   font-size: 0.8rem;
 }
 html.ascent-on .ascent-switch-back {

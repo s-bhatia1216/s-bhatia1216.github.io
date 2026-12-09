@@ -2,17 +2,17 @@
   Ascent sky engine.
 
   Scrolling is the climb. Each section has an altitude and a sky color for that
-  altitude (a pastel matcha pad, daytime blue, stratospheric blue, mesospheric violet,
-  black above the Kármán line). As the reader scrolls, the view's background
-  blends between the colors of the section they're in and the next one.
+  altitude: a night launch, from navy at the horizon through deepening blues to
+  near-black above the Kármán line. As the reader scrolls, the view's
+  background blends between the colors of the section they're in and the next.
 
   Contrast is enforced, not hoped for: for every blended sky color the engine
   picks ink or starlight text, whichever reads better, and if even that falls
   short of WCAG AA (4.5 : 1) it nudges the sky lighter or darker until it passes.
   The accent (launch flame) gets the same check at 3 : 1 for graphics.
 
-  Above the Kármán line, a static starfield fades in. It is drawn once; nothing
-  in it moves.
+  A static starfield sits behind the whole climb, faint at the pad and full
+  above the mesosphere. It is drawn once; nothing in it moves.
 
   Output is a handful of CSS custom properties on the view (--sky, --surface,
   --text, --text-soft, --rule, --accent) plus an altitude readout.

@@ -63,10 +63,6 @@ sections:
     altitude: 100 km
     layer: Kármán line
     title: Star catalog
-  - id: curiosities
-    altitude: 400 km
-    layer: Low Earth orbit
-    title: Curiosities
   - id: contact
     altitude: Downlink
     layer: Ground station
@@ -372,14 +368,6 @@ honors:
     detail: 2018 to 2022.
 
 # Questions I'm chasing. Replace the TODOs; placeholders stay hidden.
-curiosities:
-  - question: "TODO: a question you keep coming back to"
-    note: "TODO: a sentence on why"
-  - question: "TODO"
-    note: "TODO"
-  - question: "TODO"
-    note: "TODO"
-
 contact:
   emails:
     - label: School and research

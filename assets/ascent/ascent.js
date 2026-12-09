@@ -64,14 +64,15 @@ const el = (tag, cls, text) => {
 };
 
 // Sky color and altitude (km) at the top of each section, pad to downlink.
+// A night launch: navy at the horizon, deepening to near-black past the
+// Kármán line, with the starfield showing the whole way up.
 const SKY = {
-  pad: ["#c9dcb3", 0, "#b4d6d0"],
-  projects: ["#a8cef0", 12],
-  research: ["#3f7fc4", 50],
-  people: ["#3a2e79", 85],
-  catalog: ["#140f2e", 100],
-  curiosities: ["#05060c", 400],
-  contact: ["#05060c", 400],
+  pad: ["#22355e", 0],
+  projects: ["#1b2b4f", 12],
+  research: ["#14213f", 50],
+  people: ["#0a1024", 85],
+  catalog: ["#04060f", 100],
+  contact: ["#04060f", 400],
 };
 
 // The view: a slim header (name, section links, altimeter) and one section per
@@ -153,7 +154,7 @@ function setInert(on) {
 export async function enter({ base = "", v = "", animate = true } = {}) {
   // Sibling modules are imported with the same version stamp, so a deploy
   // never pairs a fresh ascent.js with a stale cached sky.js or chart.js.
-  const [, c, { createSky }, { mountChart }, { mountSections }, { lorenzFigure }, { patchSVG }, { orbitToy }, { pipelineFigure }] = await Promise.all([
+  const [, c, { createSky }, { mountChart }, { mountSections }, { lorenzFigure }, { patchSVG }, { pipelineFigure }] = await Promise.all([
     once(base, v),
     getContent(base, v),
     import(`./sky.js?v=${v}`),
@@ -161,7 +162,6 @@ export async function enter({ base = "", v = "", animate = true } = {}) {
     import(`./sections.js?v=${v}`),
     import(`./lorenz.js?v=${v}`),
     import(`./patches.js?v=${v}`),
-    import(`./orbit.js?v=${v}`),
     import(`./pipeline.js?v=${v}`),
   ]);
   if (!root) {
@@ -174,7 +174,7 @@ export async function enter({ base = "", v = "", animate = true } = {}) {
     root.append(frag);
     document.body.append(root);
     mountChart(bands[0].chartHost, c);
-    mountSections(bands, c, { lorenzFigure, patchSVG, orbitToy, pipelineFigure });
+    mountSections(bands, c, { lorenzFigure, patchSVG, pipelineFigure });
     sky = createSky(
       root,
       bands.map((b) => ({ el: b.el, color: SKY[b.id][0], mid: SKY[b.id][2], km: SKY[b.id][1], label: c.sections.find((s) => s.id === b.id) })),

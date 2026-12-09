@@ -10,17 +10,16 @@
                               log, on archival paper
     100 km  Star catalog      publications and honors as catalog tiles that
                               expand in place
-    400 km  Curiosities       questions I'm chasing (placeholders stay hidden)
-                              and the orbit toy
-    Downlink Contact          addresses, links, and the resume in a viewer
+    Downlink Contact          the off-duty line, addresses, links, and the
+                              resume in a viewer
 
   Everything is plain, semantic HTML built from content.json; the only
-  graphics are the Lorenz SVG, the patches, and the orbit canvas.
+  graphics are the Lorenz SVG, the patches, and the pipeline.
 */
 
-// Figure builders (Lorenz, patches, orbit toy, pipeline) are passed in by
-// ascent.js, which imports every module with the same version stamp.
-let lorenzFigure, patchSVG, orbitToy, pipelineFigure;
+// Figure builders (Lorenz, patches, pipeline) are passed in by ascent.js,
+// which imports every module with the same version stamp.
+let lorenzFigure, patchSVG, pipelineFigure;
 
 const isTodo = (s) => !s || /^\s*TODO/i.test(String(s));
 
@@ -255,28 +254,10 @@ function catalog(host, c) {
   host.append(grid);
 }
 
-// ---- 400 km: curiosities ------------------------------------------------------------
-function curiosities(host, c) {
-  const qs = (c.curiosities || []).filter((q) => !isTodo(q.question));
-  host.append(intro(c.offduty || ""));
-  if (qs.length) {
-    const list = el("ol", "cu-list");
-    for (const q of qs) {
-      const li = el("li");
-      li.append(el("p", "cu-q", q.question));
-      if (!isTodo(q.note)) li.append(el("p", "cu-note", q.note));
-      list.append(li);
-    }
-    host.append(el("h3", "ascent-h3", "Questions I'm chasing"), list);
-  }
-  const toy = el("div", "cu-toy");
-  toy.append(el("h3", "ascent-h3", "Put something in orbit"), el("p", "cu-note", "Drag from the spacecraft to set its speed and direction, then let go. Too slow and it falls back; fast enough and it escapes."), orbitToy());
-  host.append(toy);
-}
-
 // ---- Downlink: contact ---------------------------------------------------------------
 function contact(host, c) {
   host.append(intro("Mission complete. Say hello on whichever channel suits you."));
+  if (!isTodo(c.offduty)) host.append(intro(c.offduty));
   const grid = el("div", "dl-grid");
   const mail = el("div", "dl-col");
   for (const e of c.contact.emails) {
@@ -339,10 +320,10 @@ function resumeViewer(href, opener) {
   viewer.querySelector(".rv-close").focus();
 }
 
-const RENDER = { projects: notebook, research, people, catalog, curiosities, contact };
+const RENDER = { projects: notebook, research, people, catalog, contact };
 
 export function mountSections(bands, c, figures) {
-  ({ lorenzFigure, patchSVG, orbitToy, pipelineFigure } = figures);
+  ({ lorenzFigure, patchSVG, pipelineFigure } = figures);
   const domainName = (id) => c.domains.find((d) => d.id === id)?.name || id;
   for (const b of bands) {
     if (!RENDER[b.id] || !b.body) continue;
