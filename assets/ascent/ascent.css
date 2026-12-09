@@ -1,21 +1,21 @@
 /*
   Ascent: creative mode styles. Loaded only when creative mode turns on.
 
-  Palette "High altitude" with a pastel matcha pad: the view's background is set continuously by sky.js
-  from real sky colors by altitude (--sky), with text that switches between ink
-  and starlight to stay at WCAG AA (--text, --text-soft), hairline rules
-  (--rule), and one warm accent, launch flame (--accent).
+  Palette "Night launch": the view's background is set continuously by sky.js
+  from a starry night sky by altitude (--sky), navy at the horizon to near-black
+  in orbit, with starlight text kept at WCAG AA (--text, --text-soft), hairline
+  rules (--rule), and one warm accent, launch flame (--accent).
   Type: Bricolage Grotesque (display), Spectral (reading), Martian Mono (labels,
   altitude markers, data).
 */
 
 .ascent-root {
-  --sky: #c9dcb3;
-  --text: #14172a;
-  --text-soft: #3b3a46;
-  --rule: rgba(20, 23, 42, 0.25);
-  --accent: #b23a0b;
-  --surface: #d4e3c2;
+  --sky: #22355e;
+  --text: #eef0f7;
+  --text-soft: #c1c6d6;
+  --rule: rgba(238, 240, 247, 0.28);
+  --accent: #ff7a3d;
+  --surface: #1f3055;
   --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
   --read: "Spectral", Georgia, "Times New Roman", serif;
   --mono: "Martian Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -66,7 +66,7 @@ html.ascent-on body {
   overflow: hidden;
 }
 
-/* Starfield: fixed behind everything, fades in above the mesosphere. */
+/* Starfield: fixed behind everything, faint at the pad and full in orbit. */
 .ascent-stars {
   position: fixed;
   inset: 0;
@@ -519,8 +519,7 @@ html.ascent-on body {
 }
 .nb-chip,
 .nb-more,
-.pipe-btn,
-.orbit-launch {
+.pipe-btn {
   font: 400 10.5px/1 var(--mono);
   letter-spacing: 0.06em;
   padding: 7px 11px;
@@ -733,8 +732,7 @@ html.ascent-on body {
   font: italic 13px var(--read);
 }
 .lz-figure figcaption,
-.rs-note,
-.cu-note {
+.rs-note {
   font-size: 0.95rem;
   color: var(--text-soft);
   margin: 0;
@@ -923,63 +921,6 @@ html.ascent-on body {
   margin: 0 0 4px;
 }
 
-/* ---- 400 km: curiosities -------------------------------------------------------- */
-.cu-list {
-  margin: 0;
-  padding-left: 1.2em;
-  display: grid;
-  gap: 10px;
-}
-.cu-q {
-  margin: 0;
-  font: 500 1.1rem/1.35 var(--display);
-}
-.cu-toy {
-  display: grid;
-  gap: 8px;
-}
-.orbit {
-  display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-  gap: 20px;
-  align-items: center;
-}
-.orbit-canvas {
-  width: 100%;
-  height: 340px;
-  display: block;
-  border: 1px solid var(--rule);
-  border-radius: 4px;
-  touch-action: none;
-  cursor: crosshair;
-}
-.orbit-controls {
-  display: grid;
-  gap: 14px;
-}
-.orbit-controls label {
-  display: grid;
-  gap: 6px;
-  font: 400 11px/1.3 var(--mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.orbit-controls output {
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-}
-.orbit-controls input[type="range"] {
-  width: 100%;
-  accent-color: var(--accent);
-}
-.orbit-launch {
-  justify-self: start;
-}
-.orbit-readout {
-  margin: 0;
-  min-height: 3.2em;
-}
-
 /* ---- downlink ------------------------------------------------------------------- */
 .dl-grid {
   display: grid;
@@ -1109,7 +1050,6 @@ html.ascent-on body {
   .rs-grid,
   .rs-more,
   .pp-grid,
-  .orbit,
   .dl-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1131,9 +1071,6 @@ html.ascent-on body {
   .pp-patch svg {
     width: 88px;
     height: 88px;
-  }
-  .orbit-canvas {
-    height: 280px;
   }
   .ascent-photo {
     width: min(220px, 60vw);
