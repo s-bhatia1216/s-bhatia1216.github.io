@@ -1,16 +1,20 @@
 ---
 layout: page
-title: "Re-engineering a PINN for Hurricane Forecast Initialization"
-description: "Senior independent work: a research software pipeline for a physics-informed neural network that initializes WRF forecasts"
+title: "The Calm Before the Storm: A PINN Pipeline for Hurricane Vortex Initialization"
+description: "Senior independent work: re-engineering a physics-informed neural network pipeline that initializes WRF hurricane forecasts"
 importance: 0
 category: ml
 ---
 
-**Sep to Dec 2026** &nbsp;|&nbsp; Senior Independent Work, Princeton MAE &nbsp;|&nbsp; _Research software engineering, PyTorch, numerical weather prediction, HPC_
+**Sep to Dec 2026** &nbsp;|&nbsp; Senior Independent Work (MAE 497), Princeton MAE &nbsp;|&nbsp; _Research software engineering, PyTorch, numerical weather prediction, HPC_
 
-Advisor: [Prof. Ryne Beeson](https://mae.princeton.edu/people/faculty/beeson). Collaborators: Shay Gilpin and Hunter Camp.
+Adviser: [Prof. Ryne Beeson](https://mae.princeton.edu/people/faculty/beeson). Second reader: Prof. Gabriel Vecchi. With Dr. Shay Gilpin and Hunter Camp.
 
-_This page is about the software. The full report, with the physics and the experimental results, is listed under [research]({{ '/research/' | relative_url }})._
+<p>
+  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/assets/pdf/papers/Bhatia_Senior_IW_Fall_2026.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-pdf"></i> Final report (119 pages)</a>
+</p>
+
+_This page is about the software. The full report covers the physics, the experimental program, the reconstruction of Fiona, and the WRF forecasts._
 
 ## Context
 
@@ -84,7 +88,7 @@ wrfout  ->  pinn-wrf-postprocessing: intensity, track and pressure verification
 - _Lineage registry._ Every experiment arm is data: parent, the one change, flags, seeds, ring count, result. A script renders the lineage document; a test fails when the map is stale, a folder is missing, or a seed count disagrees with the checkpoints on disk.
 - _Layout._ One directory per version with the run script, the SLURM file, the README, and the results; 142 redundant checkpoint copies removed when the layout was adopted.
 
-**Tests.** Eighty tests: exact equivalence of the default physics to the frozen pre-refactor function, formulation guards, the new sampling scheme, and lineage consistency.
+**Tests.** Eighty-five tests: exact equivalence of the default physics to the frozen pre-refactor function, formulation guards, the new sampling scheme, and lineage consistency.
 
 **Analysis tooling.** Scoring scripts that measure what a forecast model needs from an initial field (inner-core vorticity ring, spectral band power, peak wind and warm core, per-equation residuals by pressure and radius, the physics gap between training and held-out points, storm retention between analysis hours, skill against aircraft observations), with exact permutation tests for arm-to-arm comparisons, scripted seed selection for WRF handoffs, and a bulletin figure that lays out every arm's result as its lineage.
 
@@ -110,7 +114,7 @@ wrfout  ->  pinn-wrf-postprocessing: intensity, track and pressure verification
 
 ## What the program produced
 
-Twenty-eight versioned arms and more than 200 trained seeds on sampling, network design, loss weights, observations, and physics variants. The infrastructure made it possible to show, for example, that the inner-core structure comes from the Fourier feature basis unless the moist physics is made differentiable, in which case a deeper plain network recovers it; that a condensation gate was saturating float32 and acting as a hard step; and that sampling density does what loss weights cannot. Nine WPS input files were built from the reconstructions and run or staged in WRF, and the results fed Prof. Beeson's talk at the SIAM Conference on Mathematics of Data Science in November 2026.
+Thirty-six configurations and 194 trained seeds on sampling, network design, loss weights, observations, and physics variants, each configuration its parent plus one named change. The infrastructure made it possible to show, for example, that the inner-core structure comes from the Fourier feature basis unless the moist physics is made differentiable, in which case a deeper plain network recovers it; that a condensation gate was saturating float32 and acting as a hard step; and that sampling density does what loss weights cannot. Four pressure-coordinate configurations now form the inner-core vorticity ring in every seed. Nine WPS input files were built from the reconstructions and run or staged in WRF, and the results fed Prof. Beeson's talk at the SIAM Conference on Mathematics of Data Science in November 2026.
 
 <a href="{{ '/assets/img/projects/pinn/lineage_bulletin.png' | relative_url }}" target="_blank" rel="noopener noreferrer">
   {% include figure.liquid path="assets/img/projects/pinn/lineage_bulletin.png" title="Lineage bulletin: tangential wind of every arm against HAFS" class="img-fluid rounded z-depth-1" %}

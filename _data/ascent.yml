@@ -80,7 +80,7 @@ projects:
     year: 2026
     objective: Make an inherited hurricane-reconstruction PINN modifiable, including its physics, without changing a single inherited number, then run a controlled experimental program on it.
     approach: A four-repository pipeline from HAFS data to WRF verification, a registered physics library where every equation set is a flag, provenance in every checkpoint, and a lineage registry where every arm is its parent plus one change.
-    result: 28 versioned arms and 200+ trained seeds; nine initial fields built for WRF; results presented at SIAM MDS 2026. My second senior independent work.
+    result: 36 configurations and 194 trained seeds; nine initial fields built for WRF; results presented at SIAM MDS 2026. My second senior independent work, 119 pages.
     human: Hurricane track forecasts have improved for decades, but intensity forecasts have not, because the storm core is poorly observed. A better initial field is where that starts.
   tumblenauts:
     domains: [robotics, ml, astro]
@@ -236,13 +236,15 @@ offduty: "Outside of research and work: rockets, hackathons, building computers 
 research:
   - id: iw2
     kind: Senior independent work
-    title: Re-engineering a Physics-Informed Neural Network for Hurricane Forecast Initialization
+    title: "The Calm Before the Storm: Designing a Physics-Informed Neural Network Pipeline for Hurricane Vortex Initialization"
     when: Dec 2026
     domains: [ml, systems, astro]
     advisor: Prof. Ryne Beeson
+    pages: 119
+    pdf: /assets/pdf/papers/Bhatia_Senior_IW_Fall_2026.pdf
     objective: Make a hurricane-reconstruction PINN modifiable and reproducible, then run a controlled experimental program on it.
     approach: A four-repository pipeline from HAFS data to WRF verification, with a registered physics library, provenance in every checkpoint, and a lineage registry.
-    result: 28 arms and 200+ seeds on sampling, network, loss, observations, and physics; nine initial fields built for WRF; results presented at SIAM MDS 2026.
+    result: 36 configurations and 194 seeds on sampling, network, loss, observations, and physics; four configurations form the inner-core vorticity ring in every seed; nine initial fields built for WRF; results presented at SIAM MDS 2026.
     human: A better initial field for the storm core is where better intensity forecasts start.
   - id: thesis
     kind: Senior thesis
