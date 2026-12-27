@@ -36,6 +36,9 @@ jobs:
       - name: Updated toc on all markdown changed files
         env:
           ALL_CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
+          # gh-md-toc calls the GitHub API to render markdown. Without a token it
+          # shares the runner's anonymous hourly limit and fails when that is used up.
+          GH_TOC_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           curl https://raw.githubusercontent.com/george-gca/github-markdown-toc/main/gh-md-toc -o gh-md-toc
           chmod a+x gh-md-toc

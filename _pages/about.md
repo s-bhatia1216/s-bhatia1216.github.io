@@ -25,7 +25,7 @@ latest_posts:
   enabled: false
 ---
 
-**I make AI work on real hardware in the real world, and I work to make it safe.**
+**I make AI run on real hardware and hold up in the physical world, and I work on making it safe.**
 
 I'm a Mechanical & Aerospace Engineering undergraduate at Princeton University (B.S.E. expected January 2027), minoring in Computer Science and Robotics. My work follows a model from the chip it runs on to the physical system it acts in: making inference fast on real silicon, getting learned controllers to hold up in chaotic, uncertain systems, and building the checks that keep them safe when they are wrong.
 

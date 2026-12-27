@@ -6,7 +6,7 @@ cv:
   location: Princeton, NJ
   image: ""
   summary: >-
-    **I make AI work on real hardware in the real world, and I work to make it safe.** I am a two-time Apple intern in AI performance,
+    **I make AI run on real hardware and hold up in the physical world, and I work on making it safe.** I am a two-time Apple intern in AI performance,
     making ML inference run faster on next-generation Apple Silicon, and an undergraduate researcher on a swarm of
     microgravity robots, where I built the 3D tracking for their zero-g flight and tested collision safety filters
     down to a thruster veto on their firmware. Previously a software development engineer at Johns Hopkins APL,

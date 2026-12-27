@@ -2,7 +2,7 @@
 layout: page
 title: projects
 permalink: /projects/
-description: Things I have built to work on real hardware in the real world, from a hand-wired 6502 to robots in zero-g.
+description: Things I have built to run on real hardware, from a hand-wired 6502 to robots in zero-g.
 nav: true
 nav_order: 2
 display_categories: [robotics and machine learning, space, hardware and systems, hackathon builds]

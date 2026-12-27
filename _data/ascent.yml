@@ -17,7 +17,7 @@ switch:
 intro:
   name: Sonal Bhatia
   line: Princeton Mechanical & Aerospace Engineering, B.S.E. January 2027. Minors in Computer Science and Robotics.
-  thesis: I make AI work on real hardware in the real world, and I work to make it safe.
+  thesis: I make AI run on real hardware and hold up in the physical world, and I work on making it safe.
   # The creative hero photo. If this file isn't in the repo yet, the
   # professional profile photo is used instead.
   photo: /assets/img/sonal_rocket.jpg
