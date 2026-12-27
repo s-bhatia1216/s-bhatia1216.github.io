@@ -8,16 +8,17 @@
 "Vision":
   color: "#009f36"
 
-# Discipline badges on the research page (the `abbr` field in papers.bib), in
-# three colors from the creative mode's "Night launch" palette: sky blue, gold,
-# and launch flame. The theme only takes a background color here and draws the
-# label in a theme-dependent color, so each value also pins the label to the
-# palette's ink, which reads on all three in both themes.
+# Discipline badges on the research page (the `abbr` field in papers.bib):
+# lavender purple, teal, and matcha green. A paper can list several, separated
+# by commas (abbr = {Controls, ML}); _plugins/discipline_badges.rb draws one
+# badge for each. The theme only takes a background color here and draws the
+# label in a theme-dependent color, so each value also pins the label to a dark
+# ink that reads on all three in both themes.
 "ML":
-  color: "#7fb1e2; --global-text-color:#14172a; color:#14172a !important"
+  color: "#b3a1e0; --global-text-color:#23232b; color:#23232b !important"
 
 "Controls":
-  color: "#ffd27a; --global-text-color:#14172a; color:#14172a !important"
+  color: "#6fbfb2; --global-text-color:#23232b; color:#23232b !important"
 
 "Robotics":
-  color: "#ff7a3d; --global-text-color:#14172a; color:#14172a !important"
+  color: "#a9c98a; --global-text-color:#23232b; color:#23232b !important"
