@@ -285,7 +285,7 @@ research:
 # Ongoing work, shown without results until there are published findings.
 current:
   - name: Self-Organizing Swarms & Robotics Lab
-    detail: Vision tracking and collision safety for the Tumblenauts with PhD candidate Sneha Ramshanker in Prof. Radhika Nagpal's lab. I built the fleet of 10 for the flight with her and am helping design the next iteration. Four robots flew on a parabolic flight in November 2026; the final write-up and a live camera-in-the-loop veto demonstration are in progress.
+    detail: Vision tracking and collision safety for the Tumblenauts with PhD candidate Sneha Ramshanker in Prof. Radhika Nagpal's lab. I built the fleet of 10 for the flight with her and contributed to the redesign for the next generation. Four robots flew on a parabolic flight in November 2026; the final write-up and a live camera-in-the-loop veto demonstration are in progress.
   - name: Prof. Ryne Beeson's group
     detail: Physics-informed neural networks for initializing tropical cyclone forecasts. Second senior independent work completed December 2026; the experimental program continues.
 
