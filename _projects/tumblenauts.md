@@ -6,7 +6,7 @@ importance: 0
 category: robotics and machine learning
 ---
 
-**Aug 2026 to present** &nbsp;|&nbsp; Self-Organizing Swarms & Robotics Lab, Princeton &nbsp;|&nbsp; _Computer vision, state estimation, safety filters, firmware_
+**Aug 2026 to Dec 2026** &nbsp;|&nbsp; Self-Organizing Swarms & Robotics Lab, Princeton &nbsp;|&nbsp; _Computer vision, state estimation, safety filters, firmware_
 
 I work under PhD candidate [Sneha Ramshanker](https://www.sneharamshanker.com/), who designed the Tumblenauts, is first author on the original Tumblenauts paper, and ran the flight campaign, in [Prof. Radhika Nagpal](https://www.radhikanagpal.org/)'s [SSR Lab](https://ssr.princeton.edu/). The robots are on their third iteration: the original design in the ANTS'26 paper, her redesign for the flight, for which I built the fleet of 10 robots with her, and a next iteration I am now helping design. Beyond the hardware, my work has two branches. The **3D reconstruction** branch is tooling for the lab: turning the flight footage into trajectories the lab can analyze. The **collision safety** branch is my final project for Safety-Critical Robotics and AI (ECE 532), taught by Prof. Jaime Fisac.
 
