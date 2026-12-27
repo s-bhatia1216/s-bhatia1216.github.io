@@ -8,14 +8,15 @@
 "Vision":
   color: "#009f36"
 
-# Discipline badges on the research page (the `abbr` field in papers.bib).
-# Muted mid-tones on purpose: the badge text is dark in the light theme and
-# white in the dark theme, so each color has to carry both.
+# Discipline badges on the research page (the `abbr` field in papers.bib):
+# lavender, slate blue, and matcha green. The theme only takes a background
+# color here and draws the label in a theme-dependent color, so each value also
+# pins the label to one dark ink that reads on all three in both themes.
 "ML":
-  color: "#5b82bd"
+  color: "#b7a6e0; --global-text-color:#23232b; color:#23232b !important"
 
 "Controls":
-  color: "#3a9683"
+  color: "#8499bd; --global-text-color:#23232b; color:#23232b !important"
 
 "Robotics":
-  color: "#c4774d"
+  color: "#b4cf8e; --global-text-color:#23232b; color:#23232b !important"
