@@ -3,9 +3,9 @@
 
   - Renders the mode switch, a REMOVE BEFORE FLIGHT tag drawn in SVG, as a
     real switch (role="switch", aria-checked, native button keyboard handling),
-    top right below the navbar, with a gentle "click here" pointer beside it
-    in professional mode and a "click again to return" note under it in
-    creative mode.
+    docked at the top right of the header in both modes. Every few seconds the
+    tag dips on its ring, the same way it does under the pointer, which is the
+    only hint that it can be pulled.
   - Remembers the choice in localStorage ("ascent-mode"). ?mode=creative or
     ?mode=professional overrides it, so a resume can link straight in.
   - Imports ascent.js, and with it everything creative, only the first time
@@ -40,8 +40,6 @@
   // The switch is a REMOVE BEFORE FLIGHT tag, the red streamer pinned to an
   // aircraft or rocket on the ground. Pulling it (creative mode) slides the pin
   // out and swings the tag loose; the label underneath names the current mode.
-  let cue = null; // the "click here" pointer, created below
-  let back = null; // the "click again to return" note, created below
   const PRO = me.dataset.labelPro || "Professional";
   const CRE = me.dataset.labelCre || "Creative";
   const btn = document.createElement("button");
@@ -66,41 +64,46 @@
   const show = (on) => {
     btn.setAttribute("aria-checked", String(on));
     state.textContent = on ? CRE : PRO;
-    if (cue) cue.classList.toggle("is-hidden", on);
-    if (back) back.classList.toggle("is-hidden", !on);
+    btn.title = on ? `Back to the ${PRO.toLowerCase()} site` : `${CRE} mode`;
   };
   show(false);
   document.body.append(btn);
 
-  // Sit just below the theme's fixed navbar, whatever its height.
+  // Dock the tag inside the theme's fixed navbar, at its right edge, the same
+  // spot it holds in the creative header. If the nav links reach that far, they
+  // slide left to make room. If there is no room to slide (a narrow window with
+  // the full menu showing), the tag falls back to just below the navbar. On
+  // phones the stylesheet places it beside the menu button instead.
   const place = () => {
     const nav = document.getElementById("navbar");
-    const r = nav && getComputedStyle(nav).position === "fixed" ? nav.getBoundingClientRect() : null;
-    const top = `${Math.round((r ? r.bottom : 0) + 10)}px`;
-    btn.style.setProperty("--ascent-switch-top", top);
-    if (cue) cue.style.setProperty("--ascent-switch-top", top);
+    const box = nav && nav.querySelector(".container, .container-fluid");
+    if (box) box.style.paddingRight = "";
+    btn.classList.remove("is-docked");
+    const fixed = nav && getComputedStyle(nav).position === "fixed";
+    const r = fixed ? nav.getBoundingClientRect() : null;
+    btn.style.setProperty("--ascent-switch-top", `${Math.round((r ? r.bottom : 0) + 10)}px`);
+    if (!r || !box || innerWidth <= 576) return;
+
+    btn.classList.add("is-docked");
+    const tag = btn.getBoundingClientRect();
+    const items = [...nav.querySelectorAll(".navbar-brand, .nav-item, .navbar-nav > *, button")]
+      .map((n) => n.getBoundingClientRect())
+      .filter((b) => b.width > 0 && b.height > 0);
+    const left = Math.min(...items.map((b) => b.left));
+    const right = Math.max(...items.map((b) => b.right));
+    const shift = Math.ceil(right - (tag.left - 14));
+    if (items.length && shift > 0) {
+      if (left - shift < box.getBoundingClientRect().left + 8) {
+        btn.classList.remove("is-docked");
+        return;
+      }
+      box.style.paddingRight = `${parseFloat(getComputedStyle(box).paddingRight) + shift}px`;
+    }
+    btn.style.setProperty("--ascent-switch-top", `${Math.max(0, Math.round(r.top + (r.height - tag.height) / 2))}px`);
   };
   addEventListener("resize", place, { passive: true });
-
-  // In professional mode, a gentle pointer beside the tag says what it does.
-  cue = document.createElement("p");
-  cue.className = "ascent-switch-cue";
-  cue.setAttribute("aria-hidden", "true");
-  const touch = matchMedia("(hover: none)").matches;
-  cue.innerHTML =
-    '<span class="ascent-cue-long"></span><span class="ascent-cue-short"></span>' +
-    '<svg viewBox="0 0 40 16" focusable="false"><path d="M2 9 C 12 3, 24 3, 34 8"/><path d="M28 3 L35 8 L28 12"/></svg>';
-  cue.querySelector(".ascent-cue-long").textContent = `${touch ? "tap" : "click"} here for my ${CRE.toLowerCase()} side`;
-  cue.querySelector(".ascent-cue-short").textContent = `my ${CRE.toLowerCase()} side`;
-  document.body.append(cue);
-
-  // In creative mode, a matching note under the docked tag says how to get back.
-  back = document.createElement("p");
-  back.className = "ascent-switch-cue ascent-switch-back is-hidden";
-  back.setAttribute("aria-hidden", "true");
-  back.innerHTML = '<span></span><svg viewBox="0 0 24 24" focusable="false"><path d="M4 21 C 6 13, 11 8, 19 4"/><path d="M13 3 L19 4 L18 10"/></svg>';
-  back.querySelector("span").textContent = `${touch ? "tap" : "click"} again to return to the ${PRO.toLowerCase()} site`;
-  document.body.append(back);
+  addEventListener("load", place, { once: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
   place();
 
   let mod = null;

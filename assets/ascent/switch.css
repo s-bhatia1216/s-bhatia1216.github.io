@@ -1,6 +1,6 @@
 /*
-  Ascent mode switch: a REMOVE BEFORE FLIGHT tag, top right below the navbar,
-  scrolling with the page.
+  Ascent mode switch: a REMOVE BEFORE FLIGHT tag docked at the top right of
+  the header, in the professional navbar and in the creative header alike.
   The only creative-mode styles that load in professional mode. The tag carries
   its own colors (flight-line red, white lettering, steel pin), so it reads
   over the professional page in either theme and over every color of the sky.
@@ -11,8 +11,9 @@ html.ascent-boot body > *:not(.ascent-switch) {
   visibility: hidden;
 }
 
-/* Part of the page in professional mode: it sits below the navbar and scrolls
-   away with the page instead of floating over the text. */
+/* The fallback placement, used only when the navbar has no room for the tag:
+   just below the navbar, scrolling away with the page. switch.js adds
+   .is-docked whenever the tag fits inside the navbar. */
 .ascent-switch {
   position: absolute;
   top: var(--ascent-switch-top, 67px);
@@ -48,6 +49,21 @@ html.ascent-boot body > *:not(.ascent-switch) {
 .ascent-switch:focus-visible {
   outline: 2px solid #ff7a3d;
   outline-offset: 2px;
+}
+
+/* Docked in the professional navbar: fixed with it, a little smaller so it
+   sits inside the bar, and without the mode label, as in the creative header. */
+.ascent-switch.is-docked {
+  position: fixed;
+}
+.ascent-switch.is-docked svg {
+  width: 196px;
+}
+.ascent-switch.is-docked .ascent-switch-state {
+  display: none;
+}
+html.ascent-on .ascent-switch svg {
+  width: 236px;
 }
 
 /* The hardware */
@@ -91,6 +107,31 @@ html.ascent-boot body > *:not(.ascent-switch) {
   transition: transform 0.45s cubic-bezier(0.6, 0.05, 0.3, 1.2);
 }
 
+/* At rest the tag dips on its ring every few seconds, the same motion as the
+   hover sway, so it reads as something to pull without a caption saying so.
+   It animates the separate `rotate` property, so it adds to whichever resting
+   transform the tag has in either mode. */
+.as-tag {
+  animation: ascent-sway 7s ease-in-out 2s infinite;
+}
+.ascent-switch:hover .as-tag,
+.ascent-switch:focus-visible .as-tag {
+  animation: none;
+}
+@keyframes ascent-sway {
+  0%,
+  78%,
+  100% {
+    rotate: 0deg;
+  }
+  86% {
+    rotate: -4deg;
+  }
+  93% {
+    rotate: 0.6deg;
+  }
+}
+
 /* Hover: the tag sways on its ring. On: the pin slides out and the tag swings loose. */
 .ascent-switch:hover .as-tag,
 .ascent-switch:focus-visible .as-tag {
@@ -106,86 +147,11 @@ html.ascent-boot body > *:not(.ascent-switch) {
   transform: translate(-22px, 2px) rotate(-7deg);
 }
 
-/* Pointer: a gentle "click here" beside the tag, in professional mode only. */
-.ascent-switch-cue {
-  position: absolute;
-  top: calc(var(--ascent-switch-top, 67px) + 22px);
-  right: 260px;
-  z-index: 2147483000;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  background: none;
-  /* The theme's own text color, so it reads in light and dark themes. */
-  color: var(--global-text-color, #14172a);
-  /* System handwriting faces only, so professional mode loads no extra font. */
-  font: 500 1.1rem/1.1 "Bradley Hand", "Segoe Print", "Chalkboard SE", "Comic Neue", cursive;
-  white-space: nowrap;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-}
-.ascent-switch-cue.is-hidden {
-  opacity: 0;
-  visibility: hidden;
-}
-.ascent-switch-cue svg {
-  width: 28px;
-  height: 12px;
-  fill: none;
-  stroke: #d22a2a;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  animation: ascent-nudge 2.8s ease-in-out infinite;
-}
-.ascent-cue-short {
-  display: none;
-}
-@keyframes ascent-nudge {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  50% {
-    transform: translateX(4px);
-  }
-}
-
 /* In creative mode the tag docks inside the creative header, clear of content.
    The creative view scrolls inside its own layer, so the tag stays fixed here. */
 html.ascent-on .ascent-switch {
   position: fixed;
   top: calc(env(safe-area-inset-top, 0px) + 4px);
-}
-/* The way back: a note under the docked tag, in the same hand as the pointer,
-   shown only once creative mode is actually on. */
-.ascent-switch-back {
-  display: none;
-  position: fixed;
-  top: calc(env(safe-area-inset-top, 0px) + 76px);
-  right: 16px;
-  gap: 5px;
-  color: #eef0f7;
-  font-size: 0.8rem;
-}
-html.ascent-on .ascent-switch-back {
-  display: flex;
-}
-.ascent-switch-back svg {
-  width: 14px;
-  height: 14px;
-  animation-name: ascent-nudge-up;
-}
-@keyframes ascent-nudge-up {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-3px);
-  }
 }
 html.ascent-on .ascent-switch-state {
   display: none;
@@ -198,38 +164,21 @@ html.ascent-on .ascent-switch[aria-checked="true"]:hover .as-tag {
   transform: translate(-22px, 0) rotate(-3deg);
 }
 
-/* Narrow screens: a smaller pointer so it stays clear of the page text. */
-@media (max-width: 1199px) {
-  .ascent-switch-cue {
-    font-size: 0.9rem;
-  }
-}
 /* Phones: there's no room between the navbar and the page title, so the tag
-   moves up into the navbar's empty space beside the menu button. The label and
-   pointer are dropped there; the tag itself carries the action. */
+   moves up into the navbar's empty space beside the menu button. The label is
+   dropped there; the tag itself carries the action. */
 @media (max-width: 576px) {
   .ascent-switch,
   html.ascent-on .ascent-switch {
     top: calc(env(safe-area-inset-top, 0px) + 3px);
     right: 64px;
   }
-  .ascent-switch svg {
+  .ascent-switch svg,
+  html.ascent-on .ascent-switch svg {
     width: 172px;
   }
-  .ascent-switch-state,
-  .ascent-switch-cue {
+  .ascent-switch-state {
     display: none;
-  }
-  /* The note still fits under the smaller tag, inside the creative header. */
-  html.ascent-on .ascent-switch-back {
-    display: flex;
-    top: calc(env(safe-area-inset-top, 0px) + 56px);
-    right: 68px;
-    font-size: 0.72rem;
-  }
-  .ascent-switch-back svg {
-    width: 11px;
-    height: 11px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -237,13 +186,12 @@ html.ascent-on .ascent-switch[aria-checked="true"]:hover .as-tag {
   .as-pin {
     transition: none;
   }
-  .ascent-switch-cue svg {
+  .as-tag {
     animation: none;
   }
 }
 @media print {
-  .ascent-switch,
-  .ascent-switch-cue {
+  .ascent-switch {
     display: none;
   }
 }
