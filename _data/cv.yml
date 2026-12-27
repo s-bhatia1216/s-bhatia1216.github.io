@@ -100,7 +100,7 @@ cv:
     Research:
     - bullet: |
         **Self-Organizing Swarms & Robotics (SSR) Lab, Princeton University**<br>
-        *Undergraduate Researcher, PI: Prof. Radhika Nagpal · Aug 2026 to present · Princeton, NJ*
+        *Undergraduate Researcher, PI: Prof. Radhika Nagpal · Aug 2026 to Dec 2026 · Princeton, NJ*
 
         - Built a fleet of 10 Tumblenauts microgravity inspection robots for a parabolic flight with PhD candidate Sneha Ramshanker, who designed them; four flew on November 20, 2026 (16 parabolas, six 4K cameras). Now helping design the next iteration of the robot.
         - Built the six-camera pipeline that reconstructs every robot's 3D trajectory from the flight footage at 25 Hz, with a trust tier and an error bound on every row.
