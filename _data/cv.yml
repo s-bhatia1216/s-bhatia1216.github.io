@@ -6,10 +6,12 @@ cv:
   location: Princeton, NJ
   image: ''
   summary: >-
-    **Two-time Apple intern in AI performance**, making ML inference run faster on next-generation Apple Silicon.
-    Previously a software development engineer at Johns Hopkins APL, a machine learning engineer at Estée Lauder,
-    and a space software engineer at EMTech Space in Athens, Greece.<br><br>I work at the intersection of control theory,
-    machine learning, and hardware, and I am an aspiring leader who is energized by people: I co-led the
+    **I make AI work on real hardware in the real world, and I work to make it safe.** I am a two-time Apple intern in AI performance,
+    making ML inference run faster on next-generation Apple Silicon, and an undergraduate researcher on a swarm of
+    microgravity robots, where I built the 3D tracking for their zero-g flight and tested collision safety filters
+    down to a thruster veto on their firmware. Previously a software development engineer at Johns Hopkins APL,
+    a machine learning engineer at Estée Lauder, and a space software engineer at EMTech Space in Athens,
+    Greece.<br><br>I am also an aspiring leader who is energized by people: I co-led the
     **95+ member Princeton Rocketry Club** and served as project manager for a **16-person team designing a
     MIDEX-class heliophysics space mission**. Give me a hard problem and a team, and I will find the constraint
     that matters and build past it.
@@ -98,9 +100,11 @@ cv:
     Research:
     - bullet: |
         **Self-Organizing Swarms & Robotics (SSR) Lab, Princeton University**<br>
-        *Undergraduate Researcher, PI: Prof. Radhika Nagpal · Aug 2026 to Dec 2026 · Princeton, NJ*
+        *Undergraduate Researcher, PI: Prof. Radhika Nagpal · Aug 2026 to present · Princeton, NJ*
 
-        - Building a fleet of 6 to 10 Tumblenauts microgravity inspection robots alongside a PhD student, developing motion planning and ML-based autonomy software ahead of a ZeroG parabolic flight test in November 2026.
+        - Built a fleet of 10 Tumblenauts microgravity inspection robots for a parabolic flight with PhD candidate Sneha Ramshanker, who designed them; four flew on November 20, 2026 (16 parabolas, six 4K cameras). Now helping design the next iteration of the robot.
+        - Built the six-camera pipeline that reconstructs every robot's 3D trajectory from the flight footage at 25 Hz, with a trust tier and an error bound on every row.
+        - Tested a family of collision safety filters, from reachable-set vetoes to an evasive filter equivalent to one derived from Hamilton-Jacobi reachability, in simulation, in replay on the real flight trajectories, and as a thruster veto gate on the robots' firmware.
     - bullet: |
         **Beeson Group, Princeton University**<br>
         *Undergraduate Researcher, Advisor: Prof. Ryne Beeson · Aug 2026 to Dec 2026 · Princeton, NJ*

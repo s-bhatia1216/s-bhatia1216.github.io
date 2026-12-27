@@ -7,9 +7,9 @@ nav_order: 4
 description: The full version.
 ---
 
-**Two-time Apple intern in AI performance**, making ML inference run faster on next-generation Apple Silicon. Previously a software development engineer at Johns Hopkins APL, a machine learning engineer at Estée Lauder, and a space software engineer at EMTech Space in Athens, Greece.
+**I make AI work on real hardware in the real world, and I work to make it safe.** I am a two-time Apple intern in AI performance, making ML inference run faster on next-generation Apple Silicon, and an undergraduate researcher on a swarm of microgravity robots, where I built the 3D tracking for their zero-g flight and tested collision safety filters down to a thruster veto on their firmware. Previously a software development engineer at Johns Hopkins APL, a machine learning engineer at Estée Lauder, and a space software engineer at EMTech Space in Athens, Greece.
 
-I work at the intersection of control theory, machine learning, and hardware, and I am an aspiring leader who is energized by people: I co-led the **95+ member Princeton Rocketry Club** and served as project manager for a **16-person team designing a MIDEX-class heliophysics space mission**. Give me a hard problem and a team, and I will find the constraint that matters and build past it.
+I am also an aspiring leader who is energized by people: I co-led the **95+ member Princeton Rocketry Club** and served as project manager for a **16-person team designing a MIDEX-class heliophysics space mission**. Give me a hard problem and a team, and I will find the constraint that matters and build past it.
 
 For the one-page version, see my [resume]({{ '/resume/' | relative_url }}).
 

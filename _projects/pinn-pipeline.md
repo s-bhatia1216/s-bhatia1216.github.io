@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "The Calm Before the Storm: A PINN Pipeline for Hurricane Vortex Initialization"
-description: "Senior independent work: re-engineering a physics-informed neural network pipeline that initializes WRF hurricane forecasts"
+description: "Senior independent work: re-engineering a physics-informed neural network pipeline so its hurricane reconstructions can be traced, tested, and run in a real forecast model"
 importance: 1
 category: robotics and machine learning
 ---

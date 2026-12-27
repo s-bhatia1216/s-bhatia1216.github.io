@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Pedestrian Detection Benchmark"
-description: "HOG+SVM vs. Faster R-CNN vs. DETR vs. YOLO+SAM2 on hard negatives"
+description: "How often does a vision model mistake a mannequin for a person? Four detector generations on hard negatives"
 importance: 3
 category: robotics and machine learning
 ---

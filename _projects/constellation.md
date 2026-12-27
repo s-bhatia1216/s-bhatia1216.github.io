@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Orbital Data Centers: 1 GW Constellation Analyzer"
-description: "Feasibility study and live simulator for a gigawatt-scale data center in space"
+description: "Feasibility study and live simulator for a gigawatt-scale AI data center in space"
 importance: 1
 category: space
 ---

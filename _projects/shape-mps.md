@@ -1,9 +1,9 @@
 ---
 layout: page
 title: "GPU Acceleration of Shap-E on Apple Silicon"
-description: "PR to OpenAI's Shap-E: 4+ hours → under 4 minutes"
+description: "Getting OpenAI's Shap-E onto the Apple Silicon GPU: 4+ hours → under 4 minutes"
 importance: 2
-category: systems
+category: hardware and systems
 ---
 
 > This project was part of my open-source work during my AI internship in the System Performance Architecture group within Hardware Engineering at Apple Inc. (January - August 2025). The opinions and content on this page are my own and are not a reflection of my employer, unless otherwise specified or agreed. I made this contribution in my personal capacity and am not conveying any rights to any intellectual property of any third parties. All other projects on this site are my own independent work.
@@ -16,7 +16,7 @@ category: systems
 
 [Shap-E](https://github.com/openai/shap-e) is OpenAI's open-source model for generating 3D objects from a text prompt or a single image. On an Apple Silicon Mac it couldn't use the GPU at all: it fell back to the CPU, and a single default image-to-3D generation took about **4 hours**. As part of my open-source work at Apple Inc., I tracked down why, fixed it, and filed a pull request upstream. With the fix, the same generation runs on the GPU through PyTorch's Metal Performance Shaders (MPS) backend in **just under 4 minutes**, roughly a 60x speedup, on a Mac mini with an M4 Pro.
 
-The pull request is open and awaiting review from the Shap-E maintainers.
+The pull request is still open, but Shap-E is no longer actively maintained, so I don't expect it to be merged. The fix works as it stands from the pull request's branch.
 
 ## The problem
 

@@ -7,7 +7,7 @@ nav_order: 3
 description: Teaching, tutoring, and giving back.
 ---
 
-Some of my favorite hours have been spent on the other side of the desk. Whether it's a student finally seeing why eigenvectors matter or a new club member launching their first rocket, I love helping people get to the "oh, I get it" moment. Teaching and volunteering have been part of my life since long before college, and they are a big part of why I love working with people.
+Some of my favorite hours have been spent on the other side of the desk. Whether it's a student finally seeing why eigenvectors matter or a new club member launching their first rocket, I love helping people get to the "oh, I get it" moment. Teaching and volunteering have been part of my life since long before college, and they are a big part of why I love working with people. They also shape how I build: a system isn't finished until the people around it can understand it, use it, and trust it.
 
 ## **Teaching at Princeton**
 
@@ -50,6 +50,8 @@ _President and Executive Director · Sep 2018 to May 2022_
 - Led practice sessions for club members, and kept the club running through the pandemic by leading virtual committee sessions.
 
 ## **Community**
+
+The technology I work on ends up in everyone's world, so I care about who gets to build it.
 
 #### Rewriting the Code
 

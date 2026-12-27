@@ -2,10 +2,10 @@
 layout: page
 title: projects
 permalink: /projects/
-description: Things I have built, from 6502 assembly to satellite constellations.
+description: Things I have built to work on real hardware in the real world, from a hand-wired 6502 to robots in zero-g.
 nav: true
 nav_order: 2
-display_categories: [robotics and machine learning, space, systems, hackathon builds]
+display_categories: [robotics and machine learning, space, hardware and systems, hackathon builds]
 horizontal: false
 ---
 

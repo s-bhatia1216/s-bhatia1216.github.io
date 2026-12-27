@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Multi-Particle Control for Nonlinear Data Assimilation in Chaotic Systems"
-description: "Senior thesis: a learned controller that keeps a particle filter locked onto a chaotic system at a fraction of the optimal controller's cost"
+description: "Senior thesis: a learned controller that keeps a particle filter locked onto a chaotic system at a fraction of the optimal controller's cost, without giving up the filter's validity"
 importance: 2
 category: robotics and machine learning
 ---

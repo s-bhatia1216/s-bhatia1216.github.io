@@ -1,9 +1,9 @@
 ---
 layout: page
 title: "RISC-V Processor Simulator"
-description: "Functional and cycle-accurate pipelined RV64I simulator with caches"
+description: "A cycle-accurate pipelined RV64I simulator with caches, to see where every cycle goes"
 importance: 1
-category: systems
+category: hardware and systems
 ---
 
 **Sep – Dec 2025** &nbsp;|&nbsp; _C++, RV64I, Pipeline Architecture, Cache Simulation_

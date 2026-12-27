@@ -17,7 +17,7 @@ switch:
 intro:
   name: Sonal Bhatia
   line: Princeton Mechanical & Aerospace Engineering, B.S.E. January 2027. Minors in Computer Science and Robotics.
-  thesis: I work at the intersection of control theory, machine learning, and hardware.
+  thesis: I make AI work on real hardware in the real world, and I work to make it safe.
   # The creative hero photo. If this file isn't in the repo yet, the
   # professional profile photo is used instead.
   photo: /assets/img/sonal_rocket.jpg
@@ -139,8 +139,8 @@ projects:
     year: 2025
     objective: Make OpenAI's Shap-E run on the Apple Silicon GPU instead of falling back to the CPU.
     approach: Tracked down the blocking tensor operations and fixed them for PyTorch's MPS backend, keeping CUDA and CPU behavior intact.
-    result: One image-to-3D generation went from about 4 hours to just under 4 minutes. Pull request filed and awaiting review.
-    human: If merged, anyone with an Apple Silicon Mac could generate 3D objects locally in minutes.
+    result: One image-to-3D generation went from about 4 hours to just under 4 minutes. Pull request filed; Shap-E is no longer actively maintained, so the fix lives in the open pull request.
+    human: With the fix, anyone with an Apple Silicon Mac can generate 3D objects locally in minutes.
   riscv:
     domains: [systems]
     year: 2025
@@ -285,7 +285,7 @@ research:
 # Ongoing work, shown without results until there are published findings.
 current:
   - name: Self-Organizing Swarms & Robotics Lab
-    detail: Vision tracking and collision safety for the Tumblenauts with PhD candidate Sneha Ramshanker in Prof. Radhika Nagpal's lab. Four robots flew on a parabolic flight in November 2026; the final write-up and a live camera-in-the-loop veto demonstration are in progress.
+    detail: Vision tracking and collision safety for the Tumblenauts with PhD candidate Sneha Ramshanker in Prof. Radhika Nagpal's lab. I built the fleet of 10 for the flight with her and am helping design the next iteration. Four robots flew on a parabolic flight in November 2026; the final write-up and a live camera-in-the-loop veto demonstration are in progress.
   - name: Prof. Ryne Beeson's group
     detail: Physics-informed neural networks for initializing tropical cyclone forecasts. Second senior independent work completed December 2026; the experimental program continues.
 
