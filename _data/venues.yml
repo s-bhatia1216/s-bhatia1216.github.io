@@ -9,7 +9,7 @@
   color: "#009f36"
 
 # Discipline badges on the research page (the `abbr` field in papers.bib):
-# amethyst purple, teal, and forest green. A paper can list several, separated
+# amethyst purple, teal, and burnt orange. A paper can list several, separated
 # by commas (abbr = {Controls, ML}); _plugins/discipline_badges.rb draws one
 # badge for each. The theme only takes a background color here and draws the
 # label in a theme-dependent color, so each value also pins the label to white,
@@ -21,4 +21,4 @@
   color: "#2e8b84; --global-text-color:#ffffff; color:#ffffff !important"
 
 "Robotics":
-  color: "#2f6b3f; --global-text-color:#ffffff; color:#ffffff !important"
+  color: "#c8621f; --global-text-color:#ffffff; color:#ffffff !important"
