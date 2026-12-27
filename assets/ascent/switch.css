@@ -42,7 +42,12 @@ html.ascent-boot body > *:not(.ascent-switch) {
   border-radius: 3px;
   background: rgba(20, 22, 32, 0.86);
   color: #eef0f7;
-  font: 500 12px/1 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font:
+    500 12px/1 ui-monospace,
+    "SFMono-Regular",
+    Menlo,
+    Consolas,
+    monospace;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -91,7 +96,11 @@ html.ascent-on .ascent-switch svg {
 }
 .as-words {
   fill: #ffffff;
-  font: 800 12px/1 "Helvetica Neue", Arial, system-ui, sans-serif;
+  font:
+    800 12px/1 "Helvetica Neue",
+    Arial,
+    system-ui,
+    sans-serif;
 }
 .as-grommet {
   fill: #2a2d38;
