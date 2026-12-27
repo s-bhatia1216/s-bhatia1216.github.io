@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Wrapped up my second internship at Apple as an AI Performance Engineer intern, with a final presentation to a team of 45.
+Wrapped up my second internship at Apple as an AI Performance Engineer intern, with a final presentation to the System Performance Architecture team of 45.

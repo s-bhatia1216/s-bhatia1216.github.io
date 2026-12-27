@@ -2,7 +2,7 @@
 ---
 
 @techreport{bhatia2026iw2,
-  abbr        = {IW},
+  abbr        = {ML},
   type        = {Senior Independent Work},
   title       = {The Calm Before the Storm: Designing a Physics-Informed Neural Network Pipeline for Hurricane Vortex Initialization},
   author      = {Bhatia, Sonal},
@@ -17,8 +17,40 @@
   bibtex_show = {true}
 }
 
+@techreport{bhatia2026tumblenauts,
+  abbr        = {Robotics},
+  type        = {Course paper},
+  title       = {Vision-Based Collision Safety for the Tumblenauts Swarm},
+  author      = {Bhatia, Sonal},
+  institution = {Princeton University},
+  year        = {2026},
+  month       = dec,
+  note        = {Final report for ECE 532 / COS 572 / MAE 572 / ROB 532, Safety-Critical Robotics \& AI (Prof. Jaime Fern\'andez Fisac), with the Self-Organizing Swarms \& Robotics Lab. 8 pages.},
+  abstract    = {The Tumblenauts are 160 g bacteria-inspired robots for low-cost swarm inspection of space stations. Each runs straight, tumbles to a random heading and cannot brake, so a collision can become unavoidable long before contact. This paper asks whether collision safety can be added from outside the robot, with external cameras and only its existing actuators. On a drag-aware reachable-set certificate, I survey six safety filter families: four whose only fallback is coasting (a coast barrier, pairwise Hamilton-Jacobi reachability, fleet-level prediction and priority-ordered recovery) and two that can also command an evasive tumble, with the heading chosen by a hand rule or by a Hamilton-Jacobi value. In closed-loop simulation of a dense swarm, the evasive-tumble filter removes every proximity failure (0.00 per episode against 0.22 for priority-ordered recovery, p < 0.001) while refusing 57% of thrust against 93%, and coast-only filters with fewer failures refuse 98 to 100%. An open-loop replay on a six-camera reconstruction of a 16-parabola microgravity flight confirms that coast-only filters refuse over 99.9% of thrust without preventing the flight's one collision, and that the evade's timing and choice of robot need tuning. On the bench, a one-bit gate stops a burn within 6 milliseconds.},
+  html        = {https://s-bhatia1216.github.io/projects/tumblenauts/},
+  selected    = {true},
+  bibtex_show = {true}
+}
+
+@techreport{bhatia2026matrixoc,
+  abbr        = {Controls},
+  type        = {Course paper},
+  title       = {State-Constrained Optimal Control of Per-Orbit Operations for the MATRIX Spacecraft Constellation},
+  author      = {Bhatia, Sonal},
+  institution = {Princeton University, Department of Mechanical \& Aerospace Engineering},
+  year        = {2026},
+  month       = dec,
+  note        = {Final paper for MAE 546 / ECE 525, Optimal Control (Prof. Ryne Beeson). 8 pages.},
+  abstract    = {MATRIX is an eight-spacecraft constellation designed to study Earth's magnetotail, in which each spacecraft must divide limited power and a short downlink between collecting science, returning data, and keeping its battery charged on every orbit. Its Final Design Report (FDR) manages this tradeoff with fixed operating modes, including a rule that turns the science instruments off in eclipse, even though the longest eclipse of the science season falls at apogee, the center of the science region. This paper poses a single orbit as an optimal control problem with constraints on battery energy and stored data and solves it in two complementary ways. Pontryagin's Maximum Principle (PMP) predicts the structure of the optimal schedule before any solving, including piecewise-constant costates that jump at the battery limits, on/off controls, a partial harvest control while the battery is full, and singular arcs on which only the total science is fixed, while a direct transcription solves the problem exactly as a linear program whose multipliers match the hand-derived costates to within 1e-8. With the FDR's battery, depth-of-discharge limit, and downlink unchanged, keeping science on through eclipse returns 29.5% more science per orbit for about 2% of battery capacity.},
+  pdf         = {projects/matrix_optimal_control_paper.pdf},
+  poster      = {projects/matrix_optimal_control_poster.pdf},
+  code        = {https://github.com/s-bhatia1216/optimal-control},
+  html        = {https://s-bhatia1216.github.io/projects/matrix-optimal-control/},
+  bibtex_show = {true}
+}
+
 @misc{beeson2026siam,
-  abbr        = {SIAM},
+  abbr        = {ML},
   type        = {Conference talk},
   title       = {Tropical Cyclone Forecasting with Physics-based Machine Learning},
   author      = {Beeson, Ryne and Melka, Gabriel and Camp, Hunter and Bhatia, Sonal and Gilpin, Shay and Vecchi, Gabriel},
@@ -31,7 +63,7 @@
 }
 
 @thesis{bhatia2026thesis,
-  abbr        = {Thesis},
+  abbr        = {Controls},
   type        = {B.S.E. Senior Thesis},
   title       = {Multi-Particle Control for Nonlinear Data Assimilation in Chaotic Systems},
   author      = {Bhatia, Sonal},
@@ -47,7 +79,7 @@
 }
 
 @techreport{bhatia2026iw,
-  abbr        = {IW},
+  abbr        = {ML},
   type        = {Junior Independent Work},
   title       = {Learning Particle-Wise Control for Nonlinear Data Assimilation: From Diffusion Models to Supervised Regression},
   author      = {Bhatia, Sonal},
@@ -61,7 +93,7 @@
 }
 
 @techreport{bhatia2025iw,
-  abbr        = {IW},
+  abbr        = {Controls},
   type        = {Junior Independent Work},
   title       = {Optimal Control in the Filtering of Chaotic Systems Using Adaptive ML Algorithms},
   author      = {Bhatia, Sonal},

@@ -12,6 +12,7 @@ Builds on the [MATRIX mission design]({{ '/projects/matrix/' | relative_url }}) 
 
 <p>
   <a class="btn btn-sm z-depth-0" role="button" href="{{ '/assets/pdf/projects/matrix_optimal_control_paper.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-pdf"></i> Paper</a>
+  <a class="btn btn-sm z-depth-0" role="button" href="{{ '/assets/pdf/projects/matrix_optimal_control_poster.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-image"></i> Poster</a>
   <a class="btn btn-sm z-depth-0" role="button" href="https://github.com/s-bhatia1216/optimal-control" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Code</a>
 </p>
 
@@ -84,7 +85,7 @@ This project poses one orbit as a periodic, time-varying optimal control problem
 - Formulated the optimal control problem and resolved parameter inconsistencies in the source design report.
 - Wrote the full pipeline in Python: orbit geometry, baseline policy audit, CasADi/IPOPT collocation with multiplier extraction, PMP checks, sweeps, and figure generation, driven by YAML configs and covered by a pytest suite.
 - Derived the necessary conditions by hand and designed the verification so that solver-consistency checks are kept separate from independent predictions.
-- Wrote the 6-page IEEE-format paper.
+- Wrote the 8-page IEEE-format paper and the poster.
 
 ## Tools
 

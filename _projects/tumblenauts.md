@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Tumblenauts: Tracking a Robot Swarm in Microgravity"
-description: "Six-camera 3D reconstruction and collision safety filters for free-flying robots, validated on a zero-g flight"
+description: "Six-camera 3D reconstruction and collision safety filters for free-flying robots, evaluated on a zero-g flight"
 importance: 0
 category: robotics and machine learning
 ---
@@ -69,7 +69,7 @@ Every output row carries a trust tier (two rod cameras, mixed, floor pair, singl
 
 **Results.** All sixteen parabolas were reconstructed at 25 Hz. Each robot is tracked for 38 to 100% of its free-fall window (median 79%); on the first parabola, the six-camera pipeline covers the four robots 83, 77, 74, and 69% of the time where the two-camera baseline managed 9, 0, 0, and 16%. Checked against the two rod cameras as truth, the floor cameras place a robot to a median 3.8 cm (13.0 cm at the 95th percentile), and the camera sync residual is 0.1 to 4 ms against a 20 ms frame. The lab also has a real-time version of the tracker, running at 76 Hz on 4K 60 fps footage, within 4 to 14 mm of the offline result.
 
-**Two events from the flight** became the test cases for everything that follows. In one parabola a robot hit another at 0.57 m/s; the reconstruction resolves the contact to a minimum center separation of 1.8 cm. In another, a robot with its thruster off drifted out through the net opening at 0.87 m/s and came back 2.6 s later.
+**Two events from the flight** became the test cases for everything that follows. In one parabola a robot hit another at 0.57 m/s; the reconstruction puts the minimum center separation at 8.7 cm, inside the 11 cm safety distance. In another, a robot with its thruster off drifted out through the net opening at 0.87 m/s and came back 2.6 s later.
 
 <div class="row mt-3">
   <div class="col-sm-6 mt-3 mt-md-0">
@@ -80,7 +80,7 @@ Every output row carries a trust tier (two rod cameras, mixed, floor pair, singl
   </div>
 </div>
 <div class="caption">
-  Left: center separation of the two robots that collided, with the moments at which Filter E (below) would have commanded an evade. Right: a thruster-off robot leaves the net volume at 0.87 m/s; the speed and workspace monitors trip 0.15 s before and 1.0 s after.
+  Left: center separation of the two robots that collided, with the two evade commands Filter E (below) would have issued to the pair inside the microgravity window. Right: a thruster-off robot leaves the net volume at 0.87 m/s; the speed and workspace monitors trip 0.15 s before and 1.0 s after.
 </div>
 
 ## Branch 2: collision safety filters
@@ -99,7 +99,7 @@ A safety filter sits between a robot's controller and its thruster and may veto 
   Left: the reachable sets of two robots under the camera error bound; the filter coasts when they could touch. Right: the simulated swarm with and without a filter, same seed.
 </div>
 
-In simulation, nine filters ran over eight scenarios with 50 paired seeds each, 180 seconds per episode. The reachable-set filters are safe but immobilizing: in a dense scene they refuse over 90% of thrust. Filter E removes the remaining near-misses (0.00 against 0.22 failure-set entries per episode for the priority filter, p = 0.001) while refusing about 57% of thrust. The Hamilton–Jacobi-derived evade matches the hand-designed one within noise. The reachable set itself was tested by containment: 16,000 of 16,000 rollouts stayed inside it. The filter costs 0.42 ms per step.
+In simulation, nine filters ran over eight scenarios with 50 paired seeds each, 180 seconds per episode. The reachable-set filters are safe but immobilizing: in a dense scene they refuse over 90% of thrust. Filter E removes the remaining near-misses (0.00 against 0.22 failure-set entries per episode for the priority filter, p < 0.001) while refusing about 57% of thrust. The Hamilton–Jacobi-derived evade matches the hand-designed one within noise. The reachable set itself was tested by containment: 16,000 of 16,000 rollouts stayed inside it. The filter costs 0.42 ms per step.
 
 {% include figure.liquid path="assets/img/projects/tumblenauts/frontier_sound.png" title="Safety against mobility for nine filters" class="img-fluid rounded z-depth-1" %}
 
@@ -119,13 +119,13 @@ In simulation, nine filters ran over eight scenarios with 50 paired seeds each, 
   Simulation. Left: Filter E against the priority filter on the same adversarial seed, side by side. Right: a forced collision in the dense scene that the priority filter cannot avoid and Filter E does.
 </div>
 
-**Replayed on the real flight trajectories**, every coast-only filter would have refused thrust for the entire collision parabola and still could not have prevented the contact, because the robot that was hit was pinned against the net. Filter E commands the pinned robot to move 8.5 s before contact, and the counterfactual clears on every heading.
+**Replayed on the real flight trajectories**, every coast-only filter would have refused thrust for the entire collision parabola and still could not have prevented the contact: it came 3.0 s after the microgravity window opened, and most of the closing speed was there before any filter could act. Filter E does command evades in that window, but the replay does not show it would have prevented the collision. Its first command goes to the moving robot 2.6 s before contact, which does not clear, and its command to the struck robot comes 0.9 s before contact, too late to matter. A clearing maneuver existed, the struck robot evading within 0.4 s of the window opening, but the rule chose the wrong robot too late. One collision is a sample of one, so the evade still has to be tested in closed loop on future flights.
 
-The honest result is about the operating domain. Across the flight, the cameras lost a robot for long enough to leave the filter's certified domain in about a third of control periods (36.5%, from 13 to 68% per parabola). Coverage, not filter design, is the limit: a camera-based safety layer is only as good as the time the cameras can see every robot.
+The honest result is about the operating domain. Across the flight, the cameras lost a robot for long enough to leave the filter's certified domain in about a third of control periods (33.5%, from 3 to 64% per parabola). Coverage, not filter design, is the limit: a camera-based safety layer is only as good as the time the cameras can see every robot.
 
 ## On hardware
 
-The veto path runs on the real robots. A laptop sends a 10 Hz allow mask; the base station relays it; a robot whose bit goes stale for 600 ms coasts. On the bench, a veto cuts a running burn in 6 ms, with a 2 to 8 ms round trip. The evasive maneuver is simulation-only for now: the bench robot's flywheels do not turn, so their slew rate is unmeasured.
+The veto path runs on the real robots. A laptop sends a 10 Hz allow mask; the base station relays it; a robot whose bit goes stale for 600 ms coasts. On the bench, a veto cuts a running burn in 6 ms, with a 2 to 8 ms round trip. The evasive maneuver is not yet calibrated on hardware. In a bench demonstration on December 15, 2026, two robots hung on strings in front of one phone camera, a distance trigger commanded five evades, and one robot made the first flywheel slew on a real robot (106° for 90° commanded). The slew time and heading error the filter assumes are still unmeasured.
 
 {% include figure.liquid path="assets/img/projects/tumblenauts/realtime_tracker.jpg" title="The real-time tracker on lab footage" class="img-fluid rounded z-depth-1" %}
 
@@ -135,7 +135,7 @@ The veto path runs on the real robots. A laptop sends a 10 Hz allow mask; the ba
 
 ## Status
 
-Ongoing as of December 2026: the final write-up for the course, a live camera-in-the-loop demonstration of the veto gate, and the evasive maneuver on hardware once a robot with working flywheels is on the bench.
+The course report was completed in December 2026 and is listed under [research]({{ '/research/' | relative_url }}). What it leaves open: tuning the evade on real tracks, measuring the flywheel slew on a free-floating robot, and real-time 3D tracking so the gate can run on live data.
 
 ## Tools
 
