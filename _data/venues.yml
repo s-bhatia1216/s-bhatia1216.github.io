@@ -7,3 +7,15 @@
 
 "Vision":
   color: "#009f36"
+
+# Discipline badges on the research page (the `abbr` field in papers.bib).
+# Muted mid-tones on purpose: the badge text is dark in the light theme and
+# white in the dark theme, so each color has to carry both.
+"ML":
+  color: "#5b82bd"
+
+"Controls":
+  color: "#3a9683"
+
+"Robotics":
+  color: "#c4774d"
