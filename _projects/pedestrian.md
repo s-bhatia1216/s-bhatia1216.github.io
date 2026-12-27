@@ -37,12 +37,12 @@ All four share one data pipeline (the same parsing, splits, and binary person ve
 
 ## Results
 
-| Model | Type | F1 score | False positive rate (lower is better) | mAP@0.5 |
-| --- | --- | --- | --- | --- |
-| HOG + SVM | Classifier | 0.748 | 0.306 | 0.790 |
-| Faster R-CNN | Detector | **0.873** | 0.124 | 0.701 |
-| DETR | Detector | 0.604 | 0.063 | 0.491 |
-| YOLO + SAM2 | Detector | 0.773 | **0.051** | **0.848** |
+| Model        | Type       | F1 score  | False positive rate (lower is better) | mAP@0.5   |
+| ------------ | ---------- | --------- | ------------------------------------- | --------- |
+| HOG + SVM    | Classifier | 0.748     | 0.306                                 | 0.790     |
+| Faster R-CNN | Detector   | **0.873** | 0.124                                 | 0.701     |
+| DETR         | Detector   | 0.604     | 0.063                                 | 0.491     |
+| YOLO + SAM2  | Detector   | 0.773     | **0.051**                             | **0.848** |
 
 <div class="caption">
   Results on the PnPLO test set. The false positive rate is the fraction of person-like objects labeled as people.

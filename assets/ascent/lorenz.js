@@ -65,7 +65,8 @@ export function lorenzFigure() {
 
   fig.append(svg);
   const cap = document.createElement("figcaption");
-  cap.textContent = "Fig. 1. Lorenz-63 (σ = 10, ρ = 28, β = 8/3), the chaotic system my thesis tracks. Two nearby starting points end up on different wings.";
+  cap.textContent =
+    "Fig. 1. Lorenz-63 (σ = 10, ρ = 28, β = 8/3), the chaotic system my thesis tracks. Two nearby starting points end up on different wings.";
   fig.append(cap);
 
   // Draw once on first view.
@@ -85,7 +86,7 @@ export function lorenzFigure() {
           path.style.strokeDashoffset = "0";
           setTimeout(() => fig.classList.add("is-drawn"), 6800);
         },
-        { threshold: 0.35 },
+        { threshold: 0.35 }
       );
       io.observe(fig);
     });

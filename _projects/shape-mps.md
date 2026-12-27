@@ -59,9 +59,9 @@ The change only takes the new path when the tensor is actually on MPS. On NVIDIA
 
 ## Results
 
-| Setup | Default image-to-3D generation |
-| --- | --- |
-| Mac mini (M4 Pro), CPU fallback (before) | about 4 hours |
-| Mac mini (M4 Pro), GPU via MPS (after) | just under 4 minutes |
+| Setup                                    | Default image-to-3D generation |
+| ---------------------------------------- | ------------------------------ |
+| Mac mini (M4 Pro), CPU fallback (before) | about 4 hours                  |
+| Mac mini (M4 Pro), GPU via MPS (after)   | just under 4 minutes           |
 
 The whole change is 53 lines added and 10 removed across four files: the diffusion helper and the three example notebooks.

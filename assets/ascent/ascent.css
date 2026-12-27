@@ -50,7 +50,38 @@
 }
 /* The theme colors divs, headings, spans, and links directly; inherit instead.
    Kept at one-class specificity so component rules later in this file win. */
-.ascent-root :where(a, div, section, article, header, nav, main, figure, figcaption, ol, ul, li, dl, dt, dd, h1, h2, h3, h4, h5, h6, p, span, strong, em, code, label, output, button) {
+.ascent-root
+  :where(
+    a,
+    div,
+    section,
+    article,
+    header,
+    nav,
+    main,
+    figure,
+    figcaption,
+    ol,
+    ul,
+    li,
+    dl,
+    dt,
+    dd,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    span,
+    strong,
+    em,
+    code,
+    label,
+    output,
+    button
+  ) {
   color: inherit;
 }
 
@@ -544,7 +575,9 @@ html.ascent-on body {
   --paper-rule: #c9d7ea;
   --paper-margin: #e2a39a;
   background-color: var(--paper);
-  background-image: linear-gradient(90deg, transparent 118px, var(--paper-margin) 118px, var(--paper-margin) 119px, transparent 119px), repeating-linear-gradient(var(--paper) 0 27px, var(--paper-rule) 27px 28px);
+  background-image:
+    linear-gradient(90deg, transparent 118px, var(--paper-margin) 118px, var(--paper-margin) 119px, transparent 119px),
+    repeating-linear-gradient(var(--paper) 0 27px, var(--paper-rule) 27px 28px);
   color: var(--paper-ink);
   border-radius: 3px;
   box-shadow: 0 24px 50px -32px rgba(20, 23, 42, 0.7);
@@ -573,7 +606,9 @@ html.ascent-on body {
   color: var(--paper-soft);
 }
 .nb-no {
-  font: 700 12px/1 "Courier Prime", var(--mono);
+  font:
+    700 12px/1 "Courier Prime",
+    var(--mono);
   color: var(--paper-ink);
 }
 .nb-tags {
@@ -658,7 +693,9 @@ html.ascent-on body {
 }
 .pipe-ins code {
   display: block;
-  font: 700 11.5px/1.3 "Courier Prime", var(--mono);
+  font:
+    700 11.5px/1.3 "Courier Prime",
+    var(--mono);
   color: #1b1d2b;
   background: none;
   white-space: pre;
@@ -798,7 +835,9 @@ html.ascent-on body {
 }
 .pp-type {
   margin: 0;
-  font: 400 12px/1.4 "Courier Prime", var(--mono);
+  font:
+    400 12px/1.4 "Courier Prime",
+    var(--mono);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: #5a4b38;
@@ -843,7 +882,9 @@ html.ascent-on body {
   background: #b23a0b;
 }
 .pp-when {
-  font: 700 12px/1.6 "Courier Prime", var(--mono);
+  font:
+    700 12px/1.6 "Courier Prime",
+    var(--mono);
   color: #5a4b38;
 }
 .pp-role {

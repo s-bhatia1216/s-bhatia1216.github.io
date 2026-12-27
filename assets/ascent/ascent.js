@@ -181,7 +181,7 @@ export async function enter({ base = "", v = "", animate = true } = {}) {
       (km, s) => {
         alt.textContent = `ALT ${km < 1 ? km.toFixed(1) : Math.round(km)} km`;
         alt.title = s.label.layer;
-      },
+      }
     );
     // In-page links scroll the view, not the page underneath.
     root.addEventListener("click", (e) => {

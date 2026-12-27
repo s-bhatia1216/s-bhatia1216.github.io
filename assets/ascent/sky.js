@@ -26,7 +26,15 @@ const FLAME_EMBER_SKY = "#fff0d4"; // pale flame for warm, deep skies
 
 // ---- color math ---------------------------------------------------------
 const hex = (h) => h.match(/\w\w/g).map((x) => parseInt(x, 16));
-const toHex = (c) => "#" + c.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
+const toHex = (c) =>
+  "#" +
+  c
+    .map((v) =>
+      Math.round(Math.max(0, Math.min(255, v)))
+        .toString(16)
+        .padStart(2, "0")
+    )
+    .join("");
 const mix = (a, b, t) => {
   const A = hex(a);
   const B = hex(b);
@@ -92,7 +100,11 @@ export function createSky(root, sections, onAltitude) {
     // A section may name a mid color (the pad's rose dawn), so the blend from
     // warm to blue passes through pink instead of muddy grey.
     const mid = sections[i].mid;
-    const sky = mid ? (t < 0.5 ? mix(sections[i].color, mid, t * 2) : mix(mid, sections[next].color, t * 2 - 1)) : mix(sections[i].color, sections[next].color, t);
+    const sky = mid
+      ? t < 0.5
+        ? mix(sections[i].color, mid, t * 2)
+        : mix(mid, sections[next].color, t * 2 - 1)
+      : mix(sections[i].color, sections[next].color, t);
     if (sky !== last) {
       last = sky;
       const p = palette(sky);
@@ -150,7 +162,7 @@ function makeStarfield(root) {
     const ctx = c.getContext("2d");
     ctx.scale(dpr, dpr);
     let seed = 1216;
-    const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const n = Math.round((w * h) / 3200);
     for (let k = 0; k < n; k++) {
       const r = rand() < 0.94 ? 0.5 + rand() * 0.6 : 1.1 + rand() * 0.7;

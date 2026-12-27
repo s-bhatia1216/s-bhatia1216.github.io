@@ -83,7 +83,11 @@ export function pipelineFigure(prog) {
   scroller.setAttribute("aria-label", "Pipeline table, scrolls sideways");
   scroller.append(table);
 
-  const cap = el("figcaption", null, "Systems and hardware work, issued through a classic 5-stage pipeline. ·· is a load-use bubble; ⤷ marks a forwarded operand.");
+  const cap = el(
+    "figcaption",
+    null,
+    "Systems and hardware work, issued through a classic 5-stage pipeline. ·· is a load-use bubble; ⤷ marks a forwarded operand."
+  );
   fig.append(bar, scroller, cap);
 
   let cycle = cycles - 1;

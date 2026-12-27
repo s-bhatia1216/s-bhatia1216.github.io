@@ -79,14 +79,14 @@ For every configuration it computes the orbital period (Kepler's third law), orb
   Left: our 1 GW baseline, 200 planes of 100 satellites at 550 km and 53°. Right: a polar constellation (180 planes of 10 at 700 km and 90°) for comparison.
 </div>
 
-| Parameter | Value |
-| --- | --- |
-| Total satellites | 20,000 (200 planes × 100 per plane) |
-| Altitude and inclination | 550 km, 53° |
-| Power per satellite | 50 kW |
-| Total system power | 1.0 GW |
-| Orbital period | about 95 minutes |
-| Orbital speed | about 7.6 km/s |
+| Parameter                | Value                               |
+| ------------------------ | ----------------------------------- |
+| Total satellites         | 20,000 (200 planes × 100 per plane) |
+| Altitude and inclination | 550 km, 53°                         |
+| Power per satellite      | 50 kW                               |
+| Total system power       | 1.0 GW                              |
+| Orbital period           | about 95 minutes                    |
+| Orbital speed            | about 7.6 km/s                      |
 
 We chose the same 550 km, 53° shell as Starlink's first generation, a proven commercial architecture. At that altitude, atmospheric drag pulls dead satellites down within about five years, which limits debris without needing active deorbit systems.
 

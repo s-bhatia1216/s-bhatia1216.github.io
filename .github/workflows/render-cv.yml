@@ -1,14 +1,8 @@
 name: Render a CV
+# The CV on this site is a hand-made PDF (assets/pdf/Sonal_Bhatia_CV.pdf), and
+# _data/cv.yml is not written in RenderCV's input format, so rendering it on
+# every push only failed. Run this by hand if cv.yml is ever converted.
 on:
-  push:
-    branches:
-      - main
-      - master
-    paths:
-      - "_data/cv.yml"
-      - "assets/rendercv/design.yaml"
-      - "assets/rendercv/locale.yaml"
-      - "assets/rendercv/settings.yaml"
   workflow_call:
   workflow_dispatch:
 permissions:

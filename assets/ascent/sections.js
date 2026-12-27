@@ -42,7 +42,9 @@ const intro = (text) => el("p", "ascent-p", text);
 
 // ---- 12 km: flight notebook ------------------------------------------------
 function notebook(host, c, domainName) {
-  host.append(intro("Every project as a notebook entry: what I set out to do, how, what happened, and who it is for. Filter by domain to see how they connect."));
+  host.append(
+    intro("Every project as a notebook entry: what I set out to do, how, what happened, and who it is for. Filter by domain to see how they connect.")
+  );
 
   const SHOWN = 6;
   const filters = el("div", "nb-filters");
@@ -108,7 +110,7 @@ function notebook(host, c, domainName) {
       active = b.dataset.domain;
       chips.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       apply();
-    }),
+    })
   );
   more.addEventListener("click", () => {
     expanded = !expanded;

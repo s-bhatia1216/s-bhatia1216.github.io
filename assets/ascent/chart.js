@@ -34,7 +34,7 @@ function el(tag, cls, text) {
   return n;
 }
 function seeded(seed) {
-  return () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  return () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 }
 
 // ---- layout ---------------------------------------------------------------
@@ -157,7 +157,8 @@ export function mountChart(host, c) {
   const s = svg("svg", {
     viewBox: `0 0 ${W} ${H}`,
     role: "group",
-    "aria-label": "Star chart. Seven domains are the bright stars; each smaller body is a project linked to the domains it draws on. Use the arrow keys to move between stars and Enter to open one.",
+    "aria-label":
+      "Star chart. Seven domains are the bright stars; each smaller body is a project linked to the domains it draws on. Use the arrow keys to move between stars and Enter to open one.",
   });
   fig.append(s);
 
@@ -242,7 +243,13 @@ export function mountChart(host, c) {
   const intro = () => {
     card.replaceChildren();
     card.append(el("p", "nb-kicker", "Reading the chart"));
-    card.append(el("p", "chart-howto", `${domains.length} bright stars are the domains I work across. The ${bodies.length} smaller bodies are projects and research, tied to every domain they draw on. Point at one to trace its lines, or open it for the notebook entry.`));
+    card.append(
+      el(
+        "p",
+        "chart-howto",
+        `${domains.length} bright stars are the domains I work across. The ${bodies.length} smaller bodies are projects and research, tied to every domain they draw on. Point at one to trace its lines, or open it for the notebook entry.`
+      )
+    );
   };
   intro();
 
@@ -303,7 +310,12 @@ export function mountChart(host, c) {
     selected = { kind, id };
     card.replaceChildren();
     if (kind === "body") {
-      card.append(notebookCard(bodies.find((b) => b.id === id), domainName));
+      card.append(
+        notebookCard(
+          bodies.find((b) => b.id === id),
+          domainName
+        )
+      );
     } else {
       const d = domains.find((x) => x.id === id);
       card.append(el("p", "nb-kicker", "Domain"));
@@ -315,7 +327,10 @@ export function mountChart(host, c) {
         btn.type = "button";
         btn.addEventListener("click", () => {
           select("body", b.id);
-          focusNode(nodes.find((n) => n.kind === "body" && n.id === b.id), false);
+          focusNode(
+            nodes.find((n) => n.kind === "body" && n.id === b.id),
+            false
+          );
         });
         li.append(btn);
         ul.append(li);
